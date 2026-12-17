@@ -1,0 +1,19 @@
+{
+  "name": "forx-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server kecil untuk situs FOR-X: file statis + API daftar/masuk",
+  "scripts": {
+    "start": "node server.js",
+    "create-admin": "node create-admin.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "cheerio": "^1.2.0",
+    "dotenv": "^18.0.10",
+    "nodemailer": "^10.6.6"
+  }
+}
