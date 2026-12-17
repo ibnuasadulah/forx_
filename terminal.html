@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Terminal | FOR-X</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){}</script>
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/dashboard.css?v=20261204d">
+<link rel="stylesheet" href="css/terminal.css?v=20261204d">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body class="tpage">
+<header class="tbar">
+  <a class="tb-back" href="dashboard.html#trading" aria-label="Kembali ke Dashboard"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Dashboard</span></a>
+  <a class="tb-logo" href="index.html" aria-label="FOR-X"><img src="assets/logo.png" alt="FOR-X" height="26" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'FOR-X'}))"></a>
+  <span class="tb-t">Web Terminal</span>
+  <span class="grow"></span>
+  <button class="ib" id="themeBtn" type="button" aria-label="Ganti tema"></button>
+  <span class="tb-u"><span class="av" id="av">?</span><b id="uName"></b></span>
+</header>
+<main id="v-trading" class="tmain">
+<div class="xt" id="xt">
+          <div class="xt-tabs"><button type="button" class="xb" id="xtInsB" title="Tampilkan / sembunyikan daftar instrumen" aria-label="Daftar instrumen"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><i class="sp"></i><div class="xt-tl" id="xtTabs"></div>
+            <span class="xt-acc"><b>DEMO</b></span></div>
+          <div class="xt-body">
+            <aside class="xt-ins" id="xtIns" aria-label="Daftar instrumen">
+              <div class="xi-h"><b>INSTRUMEN</b><button type="button" class="xb" id="xtInsX" aria-label="Tutup panel"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+              <label class="xi-s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="xtInsQ" type="search" placeholder="Cari" autocomplete="off" aria-label="Cari instrumen"></label>
+              <label class="xi-f"><select id="xtInsF" aria-label="Filter instrumen"></select></label>
+              <div class="xi-th"><span></span><span>Simbol</span><span>Sinyal</span><span>Bid</span><span>Ask</span></div>
+              <div class="xi-l" id="xtInsL"></div>
+            </aside>
+            <div class="xt-left">
+              <div class="xt-chart">
+                <div class="xt-tools" id="xtTools"></div>
+                <div class="xt-cw">
+                  <div class="xt-top">
+                    <button type="button" class="xb tx mb-only" id="xtSymB" aria-label="Pilih instrumen">XAU/USD</button>
+                    <button type="button" class="xb" data-act="cmp" title="Bandingkan dengan instrumen lain" aria-label="Bandingkan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></button><i class="sp"></i>
+                    <span class="xpw"><button type="button" class="xb tx" id="xtTfB">1m</button><div class="xt-pop" id="xtTfP" hidden></div></span><i class="sp"></i>
+                    <button type="button" class="xb" id="xtTyB" data-act="type" title="Jenis chart" aria-label="Jenis chart"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M5 8h4v7H5zM15 6h4v9h-4z"/></svg></button><i class="sp"></i>
+                    <button type="button" class="xb tx" id="xtInd" title="Tambah indikator ke chart"><em>ƒx</em> Indikator</button>
+                    <button type="button" class="xb" data-act="lay" title="Tata letak chart (grid, crosshair, skala)" aria-label="Tata letak"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button><i class="sp"></i>
+                    <button type="button" class="xb" id="xtRp" data-act="rp" title="Putar ulang candle (replay)" aria-label="Putar ulang"><svg viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button><i class="sp"></i>
+                    <button type="button" class="xb dim" id="xtUndo" data-act="undo" title="Urungkan gambar (Ctrl+Z)" aria-label="Urungkan"><svg viewBox="0 0 24 24"><path d="M9 7L5 11l4 4M5 11h9a5 5 0 0 1 0 10h-2"/></svg></button>
+                    <button type="button" class="xb dim" id="xtRedo" data-act="redo" title="Ulangi gambar (Ctrl+Y)" aria-label="Ulangi"><svg viewBox="0 0 24 24"><path d="M15 7l4 4-4 4M19 11h-9a5 5 0 0 0 0 10h2"/></svg></button>
+                    <span class="grow"></span>
+                    <button type="button" class="xb tx" id="xtTv" title="Buka TradingView (fitur lengkap)">TradingView <svg class="cv" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button><button type="button" class="xb tx" id="xtSim" title="Mode simulasi: chart & harga buatan FOR-X untuk semua instrumen (bukan harga pasar). Klik lagi untuk kembali ke harga pasar nyata.">Simulasi</button><button type="button" class="xb tx xmode" id="xtMode" style="display:none" data-st="wait" title="Chart & sumber harga yang dipakai untuk trading">Chart + harga…</button><i class="sp"></i>
+                    <button type="button" class="xb tx" data-act="save" title="Simpan / muat tata letak">Simpan <svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><i class="sp"></i>
+                    <button type="button" class="xb" data-act="zoom" title="Zoom &amp; cari instrumen" aria-label="Zoom dan cari"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg></button><i class="sp"></i>
+                    <button type="button" class="xb" data-act="shot" title="Tangkapan layar chart" aria-label="Tangkapan layar"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg></button><i class="sp"></i>
+                    <button type="button" class="xb" id="trFs" aria-label="Layar penuh"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+                  </div>
+                  <div class="xt-pl">
+                    <div class="trw">
+                      <div class="trc" id="trChart"></div>
+                      <svg class="tr-dr" id="trDraw" aria-hidden="true"></svg>
+                      <div class="tr-leg" id="trLeg" aria-live="off"></div>
+                      <div class="tr-ind" id="trInd"></div><div class="tr-sub" id="trSub"></div>
+                      <div class="tr-cp" id="trCp"><b></b></div>
+                      <div class="tr-cp tr-ca" id="trCa"><b></b></div>
+                      <div class="tr-ct" id="trCt"></div>
+                      <div class="tr-gl" id="trGl"></div><div class="tr-gt" id="trGt"></div><div class="tr-tags" id="trTags"></div>
+                      <div class="dr-tb" id="drTb" role="toolbar" aria-label="Alat gambar" hidden></div>
+                    </div>
+                    <div class="tvc" id="trTv" hidden></div>
+                    <div class="tr-spr" id="trSpr" hidden></div>
+                  </div>
+                  <div class="xt-rng"><span class="rg"><button type="button" data-rg="5y" title="Tampilkan 5 tahun terakhir">5 tahun</button><button type="button" data-rg="1y" title="Tampilkan 1 tahun terakhir">1 tahun</button><button type="button" data-rg="6m" title="Tampilkan 6 bulan terakhir">6 bulan</button><button type="button" data-rg="3m" title="Tampilkan 3 bulan terakhir">3 bulan</button><button type="button" data-rg="1m" title="Tampilkan 1 bulan terakhir">1 bulan</button><button type="button" data-rg="5d" title="Tampilkan 5 hari terakhir">5 hari</button><button type="button" data-rg="1d" title="Tampilkan 1 hari terakhir">1 hari</button></span>
+                    <button type="button" class="xb" data-act="goto" title="Pergi ke tanggal" aria-label="Pergi ke tanggal"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4l2 1"/></svg></button>
+                    <span class="grow"></span><span id="xtClock">--:--:-- UTC</span><i class="sp"></i><button type="button" class="au" id="xtAuto" title="Skala harga otomatis">auto</button></div>
+                </div>
+              </div>
+              <div class="xt-pos" id="xtPos">
+                <div class="xt-pt"><span class="pt" id="xtPt"><button type="button" class="on" data-p="open">Terbuka</button><button type="button" data-p="pend">Tertunda<b id="trPendN" hidden></b></button><button type="button" data-p="hist">Tertutup</button></span>
+                  <span class="mb-eq">Ekuitas <b id="mbEq">-</b></span>
+                  <span class="grow"></span><button type="button" class="xcl" id="xtMore" title="Tutup semua posisi terbuka"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Tutup Semua</span></button>
+                  <button type="button" class="xb" id="xtCol" aria-label="Ciutkan panel"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+                <div class="xt-pb">
+                  <div class="tw" id="pOpen"><table id="trPos"><thead><tr><th>Pair</th><th>Arah</th><th>Lot</th><th>Entry</th><th>SL</th><th>TP</th><th>P/L</th><th></th></tr></thead><tbody></tbody></table>
+                    <p class="xe" id="trPosE"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18M11 13v2h2v-2"/></svg>Tidak ada posisi terbuka</p>
+                    <button type="button" class="xcl mb-ca" id="xtMore2" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Tutup Semua</span></button></div>
+                  <div class="tw" id="pPend" hidden><table id="trPend"><thead><tr><th>Waktu</th><th>Pair</th><th>Jenis</th><th>Lot</th><th>Harga</th><th>SL</th><th>TP</th><th></th></tr></thead><tbody></tbody></table>
+                    <p class="xe" id="trPendE"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>Tidak ada order tertunda</p></div>
+                  <div class="tw" id="pHist" hidden><table id="trHist"><thead><tr><th>Waktu</th><th>Pair</th><th>Arah</th><th>Lot</th><th>Harga</th><th>P/L</th><th>Ditutup</th></tr></thead><tbody></tbody></table>
+                    <p class="xe" id="trHistE"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>Belum ada riwayat</p></div>
+                </div>
+              </div>
+            </div>
+            <aside class="xt-ord">
+              <div class="xo-h"><b id="xoSym">XAU/USD</b><button type="button" class="xb" id="xoX" aria-label="Tutup tab"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+              <label class="xsel"><select id="xoView" aria-label="Tampilan"><option>Tampilan biasa</option><option>Tampilan satu klik</option></select></label>
+              <div class="xo-px">
+                <button type="button" class="xs" id="trSell" aria-label="Jual"><small>Jual</small><span id="trSv">-</span></button>
+                <button type="button" class="xbuy" id="trBuy" aria-label="Beli"><small>Beli</small><span id="trBv">-</span></button>
+                <em class="spr" id="xoSpr">-</em></div>
+              <div class="xo-sn"><b id="xoSp1">64%</b><span><i id="xoBar"></i></span><b id="xoSp2">36%</b></div>
+              <div class="xo-seg"><button type="button" class="on" data-om="mkt">Pasar</button><button type="button" data-om="pnd">Tertunda</button></div>
+              <div class="xo-pp" id="xoPp" hidden>
+                <div class="xo-l">Jenis order</div>
+                <label class="xsel xtype"><select id="trPt" aria-label="Jenis order tertunda"><option value="buy-limit">Buy Limit · Beli saat harga turun</option><option value="sell-limit">Sell Limit · Jual saat harga naik</option><option value="buy-stop">Buy Stop · Beli saat harga naik</option><option value="sell-stop">Sell Stop · Jual saat harga turun</option></select></label>
+                <div class="xo-l">Harga order</div>
+                <div class="xfld"><input id="trPp" type="number" step="any" placeholder="Harga saat order terisi" inputmode="decimal" aria-label="Harga order tertunda"><u>Harga ▾</u><button type="button" data-k="trPp" data-d="-1" aria-label="Kurangi">−</button><button type="button" data-k="trPp" data-d="1" aria-label="Tambah">+</button></div>
+                <p class="xo-ph" id="trPh"></p>
+                <div class="xo-gd" id="trGd" role="group" aria-label="Panduan harga order tertunda"></div></div>
+              <div class="xo-l">Volume</div>
+              <div class="xfld"><input id="trLot" type="number" step="0.01" min="0.01" max="10" value="0.01" inputmode="decimal" aria-label="Volume"><u>Lot</u><button type="button" id="trLotDn" aria-label="Kurangi">−</button><button type="button" id="trLotUp" aria-label="Tambah">+</button></div>
+              <div class="xo-l">Take Profit <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.5"/></svg></div>
+              <div class="xfld"><input id="trTp" type="number" step="any" placeholder="Belum diatur" inputmode="decimal" aria-label="Take Profit"><u>Harga ▾</u><button type="button" data-k="trTp" data-d="-1" aria-label="Kurangi">−</button><button type="button" data-k="trTp" data-d="1" aria-label="Tambah">+</button></div>
+              <div class="xo-l">Stop Loss <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.5"/></svg></div>
+              <div class="xfld"><input id="trSl" type="number" step="any" placeholder="Belum diatur" inputmode="decimal" aria-label="Stop Loss"><u>Harga ▾</u><button type="button" data-k="trSl" data-d="-1" aria-label="Kurangi">−</button><button type="button" data-k="trSl" data-d="1" aria-label="Tambah">+</button></div>
+              <button type="button" class="xplace" id="trPlace" hidden>Pasang Buy Limit</button>
+              <p class="err" id="trErr" role="alert" hidden></p>
+              <p class="xo-jr">Setiap posisi yang ditutup otomatis tercatat di Jurnal Trading.</p>
+            </aside>
+          </div>
+          <div class="mb-bd" id="mbBd"></div>
+          <div class="mb-bar" id="mbBar">
+            <div class="mb-sub">
+              <button type="button" class="mb-chip" id="mbPosB" aria-label="Lihat posisi"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>Posisi <b id="mbPosN">0</b> <b id="mbPl">—</b></button>
+              <button type="button" class="mb-chip" id="mbOrdB" aria-label="Atur Take Profit dan Stop Loss"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg>TP / SL</button>
+              <span class="grow"></span><em class="mb-sp" id="mbSpr">-</em>
+            </div>
+            <div class="mb-px">
+              <button type="button" class="mb-s" id="mbSell" aria-label="Jual"><small>JUAL</small><span id="mbSv">-</span></button>
+              <div class="mb-lot"><button type="button" id="mbLotDn" aria-label="Kurangi lot">−</button><input id="mbLot" type="text" inputmode="decimal" value="0.01" aria-label="Volume (lot)"><button type="button" id="mbLotUp" aria-label="Tambah lot">+</button></div>
+              <button type="button" class="mb-b" id="mbBuy" aria-label="Beli"><small>BELI</small><span id="mbBv">-</span></button>
+            </div>
+          </div>
+          <div class="xt-foot"><span>Ekuitas: <b id="ftEq">-</b></span><span>Margin Bebas: <b id="ftFm">-</b></span><span>Saldo: <b id="ftBal">-</b></span><span>Margin: <b id="ftMg">-</b></span><span>Tingkat margin: <b id="ftLv">-</b></span><em class="dm" id="trSrc">Harga simulasi di browser, bukan harga pasar</em></div>
+        </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/cloud.js?v=2"></script>
+<script src="js/auth.js"></script>
+<script src="js/terminal-boot.js"></script>
+<script src="js/trading.js?v=20261204d"></script>
+<script>trInit()</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Admin | FOR-X</title>
+<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=20261204f">
+<link rel="stylesheet" href="css/admin.css?v=20261204d">
+<link rel="stylesheet" href="css/admin-shell.css?v=20261204d">
+<link rel="stylesheet" href="css/admin-signal.css?v=20261203c">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<div class="ax" id="app" hidden>
+  <aside class="ax-side" id="axSide" aria-label="Menu admin">
+    <a class="ax-logo" href="index.html" aria-label="FOR-X"><img src="assets/logo.png" alt="FOR-X" height="40"><em>ADMIN</em></a>
+    <nav aria-label="Menu admin">
+      <div class="ax-ng">PENGGUNA</div>
+      <button type="button" class="ad-nav on" data-v="pengguna"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .6 3.5 2.2 3.5 5.2"/></svg><span>Pengguna</span></button>
+      <div class="ax-ng">KONTEN</div>
+      <button type="button" class="ad-nav" data-v="sinyal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg><span>Sinyal VIP</span></button>
+      <button type="button" class="ad-nav" data-v="event"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg><span>Event &amp; Webinar</span></button>
+      <div class="ax-ng">KOMUNITAS</div>
+      <button type="button" class="ad-nav" data-v="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Grup Chat</span></button>
+      <button type="button" class="ad-nav" data-v="bantuan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Chat Bantuan</span><b class="ax-cnt" id="spBadge" hidden></b></button>
+      <button type="button" class="ad-nav" data-v="kontak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Pesan Masuk</span><b class="ax-cnt" id="ctBadge" hidden></b></button>
+      <div class="ax-ng">SISTEM</div>
+      <button type="button" class="ad-nav" data-v="riwayat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Riwayat tindakan</span></button>
+      <div class="ax-ng">PINTASAN</div>
+      <a class="ax-link" href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard Member</span></a>
+      <a class="ax-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Lihat Situs</span></a>
+    </nav>
+  </aside>
+  <div class="ax-scrim" id="axScrim"></div>
+
+  <div class="ax-main">
+    <header class="ax-top">
+      <button class="ax-ib" id="axMenu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="ax-title"><h1 id="axTitle">Pengguna</h1><small>Panel Admin FOR-X</small></div>
+      <div class="ax-right">
+        <button class="ax-ib" id="theme" type="button" aria-label="Ganti tema">☀</button>
+        <div class="ad-bellw"><button class="ax-ib ad-bell" id="bellBtn" type="button" aria-label="Notifikasi" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button><span class="ad-bdot" id="bellDot" hidden></span>
+          <div class="ad-npop" id="bellPop" hidden><b>Notifikasi</b><div id="bellList"><p>Belum ada notifikasi baru.</p></div></div></div>
+        <div class="ax-userw"><button class="ax-user" id="axUserBtn" type="button" aria-expanded="false" aria-haspopup="true"><span class="ax-av" id="axAv">?</span><span class="ax-un"><b id="axName">-</b><small>Admin ▾</small></span></button>
+          <div class="ax-pop" id="axUserPop" hidden><p class="ax-pm" id="who"></p><a href="dashboard.html">Dashboard Member</a><a href="index.html">Kembali ke Beranda</a><button type="button" id="logout">Keluar</button></div></div>
+      </div>
+    </header>
+
+    <main class="ax-content">
+
+    <section id="vPengguna" aria-label="Pengguna">
+  <div class="ad-stats" id="stats" aria-live="polite"></div>
+
+  <div class="card ad-chart"><div class="ad-ch"><h2>Pendaftar 14 hari terakhir</h2><span class="mut" id="chartNote"></span></div><div class="bars" id="bars" role="img" aria-label="Grafik pendaftar per hari"></div></div>
+
+  <div id="paneU">
+    <div class="ad-tools">
+      <input id="q" type="search" placeholder="Cari nama, email, atau WhatsApp" autocomplete="off" aria-label="Cari pengguna">
+      <span class="mut" id="count"></span>
+    </div>
+    <div class="card ad-table"><table>
+      <thead><tr><th>Pengguna</th><th>WhatsApp</th><th>Peran</th><th>VIP</th><th>Daftar</th><th>Sesi</th><th class="r">Aksi</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="ad-pager"><button class="btn pill ghost sm" id="prev" type="button">‹ Sebelumnya</button><span class="mut" id="pg"></span><button class="btn pill ghost sm" id="next" type="button">Berikutnya ›</button></div>
+  </div>
+    </section>
+
+    <section id="vSinyal" aria-label="Sinyal VIP" hidden>
+      <div class="card sg2" id="sgForm">
+        <div class="sg2-h">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Kirim Sinyal</h3>
+          <div class="sg2-px"><button type="button" class="sg2-price" id="sgPrice" title="Harga terkini. Klik untuk mengisi Entry dari."><span id="sgPriceTx">- : -</span></button><button type="button" class="sg2-auto" id="sgAuto" aria-pressed="true" title="Perbarui harga otomatis tiap 5 detik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></svg><span>Auto</span></button></div>
+        </div>
+        <div class="sg2-grid">
+          <div><label for="sgPair">Pair / Symbol</label><select id="sgPair"></select></div>
+          <div><label for="sgSide">Arah</label><select id="sgSide"><option value="BUY">BUY</option><option value="SELL">SELL</option></select></div>
+          <div><label for="sgFrom">Entry dari</label><input id="sgFrom" type="number" step="any" inputmode="decimal" autocomplete="off"></div>
+          <div class="sg2-to"><label for="sgTo">Entry sampai</label><input id="sgTo" type="number" step="any" inputmode="decimal" autocomplete="off"></div>
+          <div><label for="sgSl">SL</label><input id="sgSl" type="number" step="any" inputmode="decimal" autocomplete="off"></div>
+          <div><label for="sgTp">TP</label><input id="sgTp" type="number" step="any" inputmode="decimal" autocomplete="off"></div>
+        </div>
+
+        <div class="sg2-sec"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Kirim ke channel <small>(centang yang dipilih)</small></h4><button type="button" class="sg2-link" id="chAdd">+ Tambah Channel</button></div>
+        <div class="sg2-chs" id="sgChans"><p class="mut">Memuat channel…</p></div>
+
+        <div class="sg2-sec"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview pesan <small>bisa diedit langsung</small></h4>
+          <div class="sg2-tools"><button type="button" class="sg2-link" id="sgMsgReset" hidden>Reset ke otomatis</button><div class="sg2-emw"><button type="button" class="sg2-link" id="sgEmoji" aria-expanded="false">☺ Emoji</button><div class="sg2-em" id="sgEmPop" hidden></div></div></div></div>
+        <div class="sg2-pv"><textarea id="sgMsg" rows="8" maxlength="3500" aria-label="Preview pesan" spellcheck="false"></textarea><button type="button" class="sg2-copy" id="sgCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+        <p class="dl-err" id="sgErr" role="alert" hidden></p>
+        <div class="sg2-act"><span class="mut" id="sgHint">Sinyal juga tampil di dashboard member.</span><button type="button" class="btn pill primary" id="sgSend">Kirim sinyal</button></div>
+      </div>
+
+      <div class="sg2-hh">
+        <h3>History Sinyal</h3>
+        <div class="sg2-hb"><button type="button" class="sg2-b" id="hReload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></svg>Refresh</button><button type="button" class="sg2-b gold" id="hRecap" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><span>Send Recap ( 0 )</span></button><button type="button" class="sg2-b" id="hCustom" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>Custom Recap</button></div>
+      </div>
+      <div class="sg2-dates"><div><label for="hFrom">Dari</label><input id="hFrom" type="date"></div><div><label for="hTo">Sampai</label><input id="hTo" type="date"></div><div class="sg2-pre-d" role="group" aria-label="Pilihan cepat"><button type="button" data-r="0">Hari ini</button><button type="button" data-r="1">Kemarin</button><button type="button" data-r="7">7 hari</button><button type="button" data-r="30">30 hari</button><button type="button" data-r="m">Bulan ini</button></div></div>
+      <div class="card ad-table sg2-tb"><table>
+        <thead><tr><th class="ck"><input type="checkbox" id="hAll" aria-label="Pilih semua"></th><th>Sinyal</th><th>Hasil</th><th>Dikirim ke</th><th>Status</th><th>Waktu</th><th class="r">Aksi</th></tr></thead>
+        <tbody id="sgRows"></tbody>
+      </table></div>
+      <p class="mut ad-note">Member melihat 50 sinyal terbaru di dashboard. Token bot dan URL webhook disimpan di server dan tidak pernah dikirim ke browser. Ini bahan edukasi, bukan ajakan membeli atau menjual.</p>
+    </section>
+
+    <section id="vBantuan" aria-label="Chat Bantuan" hidden>
+      <div class="ad-ch"><h2>Chat Bantuan</h2><span class="mut">Percakapan pribadi dengan member. Member membukanya lewat Hubungi Kami &rarr; Dashboard &rarr; Bantuan &amp; Kontak.</span></div>
+      <div class="card sp-wrap" id="spWrap">
+        <div class="sp-l"><div id="spList"><p class="mut sp-empty">Memuat…</p></div></div>
+        <div class="sp-r">
+          <div class="sp-top"><button type="button" class="btn pill ghost sm" id="spBack">‹ Kembali</button><b id="spTitle">Pilih percakapan</b></div>
+          <div class="sp-msgs" id="spMsgs"></div>
+          <form class="sp-form" id="spForm" hidden><textarea id="spText" rows="1" maxlength="2000" placeholder="Tulis balasan… (Enter = kirim)" title="Enter kirim, Shift+Enter baris baru" aria-label="Balasan"></textarea><button class="btn pill primary" id="spSend" type="submit">Kirim</button></form>
+        </div>
+      </div>
+    </section>
+
+    <section id="vKontak" aria-label="Pesan Masuk" hidden>
+      <div class="ad-ch"><h2>Pesan Masuk</h2><span class="mut">Pesan dari formulir Hubungi Kami di situs. Klik "Balas" untuk membalas lewat aplikasi email Anda.</span></div>
+      <div class="card ad-table"><table>
+        <thead><tr><th>Waktu</th><th>Pengirim</th><th>Topik</th><th>Pesan</th><th class="r">Aksi</th></tr></thead>
+        <tbody id="ctRows"></tbody>
+      </table></div>
+    </section>
+
+    <section id="vEvent" aria-label="Event &amp; Webinar" hidden>
+      <div class="ad-ch"><h2>Event &amp; Webinar</h2><span class="mut">Event yang Anda tambahkan tampil di halaman "Event &amp; Webinar" dan di notifikasi semua member yang sudah login.</span></div>
+      <div class="card sg-form" id="evForm">
+        <h3 id="evFT">Event baru</h3>
+        <div class="sg-grid ev-grid">
+          <div class="ev-w2"><label for="evTitle">Judul</label><input id="evTitle" maxlength="120" placeholder="Webinar: Strategi Trading XAUUSD" autocomplete="off"></div>
+          <div><label for="evType">Jenis</label><select id="evType"><option value="webinar">Webinar</option><option value="event">Event</option></select></div>
+          <div id="evStWrap" hidden><label for="evStatus">Status</label><select id="evStatus"><option value="jadwal">Terjadwal</option><option value="batal">Dibatalkan</option></select></div>
+          <div class="ev-w2"><label for="evStart">Mulai <small class="mut">(WIB)</small></label><input id="evStart" type="datetime-local"></div>
+          <div class="ev-w2"><label for="evEnd">Selesai <small class="mut">(opsional, WIB)</small></label><input id="evEnd" type="datetime-local"></div>
+          <div class="ev-w2"><label for="evSpeaker">Pembicara <small class="mut">(opsional)</small></label><input id="evSpeaker" maxlength="80" autocomplete="off"></div>
+          <div class="ev-w2"><label for="evPlace">Lokasi / platform <small class="mut">(opsional)</small></label><input id="evPlace" maxlength="120" placeholder="Zoom, Google Meet, atau alamat" autocomplete="off"></div>
+          <div class="ev-w4"><label for="evLink">Link pendaftaran / gabung <small class="mut">(opsional)</small></label><input id="evLink" type="url" inputmode="url" maxlength="500" placeholder="https://" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <label for="evDesc">Deskripsi <small class="mut">(opsional, maks. 1000 karakter)</small></label>
+        <textarea id="evDesc" rows="4" maxlength="1000" placeholder="Apa yang akan dibahas, siapa yang cocok ikut, dan hal yang perlu disiapkan."></textarea>
+        <p class="dl-err" id="evErr" role="alert" hidden></p>
+        <div class="sg-act"><button type="button" class="btn pill ghost" id="evCancel" hidden>Batal edit</button><button type="button" class="btn pill primary" id="evSave">Tambah event</button></div>
+      </div>
+
+      <div class="card ad-table"><table>
+        <thead><tr><th>Jadwal (WIB)</th><th>Judul</th><th>Jenis</th><th>Status</th><th class="r">Aksi</th></tr></thead>
+        <tbody id="evRows"></tbody>
+      </table></div>
+      <p class="mut ad-note">Member melihat 100 event terbaru. Data tersimpan di <code>data/events.json</code>.</p>
+    </section>
+
+    <section id="vChat" aria-label="Moderasi grup chat" hidden>
+      <div class="ad-ch"><h2>Moderasi Grup Chat</h2><span class="mut">100 pesan terbaru di Grup Komunitas. Chat pribadi antar member tidak ditampilkan di sini.</span><button type="button" class="btn pill ghost" id="chReload">Muat ulang</button></div>
+      <div class="card ad-table"><table>
+        <thead><tr><th>Waktu</th><th>Pengirim</th><th>Pesan</th><th class="r">Aksi</th></tr></thead>
+        <tbody id="chRows"></tbody>
+      </table></div>
+      <p class="mut ad-note">Member yang dibatasi tidak bisa mengirim pesan atau gambar (grup maupun pribadi) sampai batasannya dibuka. Data tersimpan di <code>data/chat.json</code>.</p>
+    </section>
+
+    <section id="vRiwayat" aria-label="Riwayat tindakan" hidden>
+  <div id="paneL">
+    <div class="card ad-table"><table>
+      <thead><tr><th>Waktu</th><th>Admin</th><th>Tindakan</th><th>Pengguna</th><th>IP</th></tr></thead>
+      <tbody id="logRows"></tbody>
+    </table></div>
+    <p class="mut ad-note">Menampilkan 100 tindakan terakhir. Catatan lengkap ada di <code>data/admin-log.jsonl</code>.</p>
+  </div>
+    </section>
+    </main>
+  </div>
+</div>
+
+<main class="wrap ad-gate" id="gate" hidden>
+  <div class="card"><h1>Akses ditolak</h1><p class="mut" id="gateMsg">Halaman ini hanya untuk admin.</p><a class="btn pill primary" href="masuk.html">Masuk</a></div>
+</main>
+
+<dialog id="dlg" class="ad-dlg"><form method="dialog" id="dlgForm"><div id="dlgBody"></div></form></dialog>
+<div class="ad-toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="js/admin-shell.js"></script>
+<script src="js/news-feed.js?v=20261204a"></script>
+<script src="js/admin-panel.js?v=20261204a"></script>
+</body>
+</html>

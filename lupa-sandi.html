@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Lupa Kata Sandi | FOR-X</title>
+<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=20261204f">
+<link rel="stylesheet" href="css/masuk.css?v=20261204d">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>.au-main{min-height:100vh;justify-content:center}.au-ok-ic{display:grid;place-items:center;width:56px;height:56px;margin:4px auto 16px;border-radius:50%;background:var(--glow)}.au-ok-ic svg{width:28px;height:28px;fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.au-back{margin:22px 0 0;text-align:center;font-size:14px}.au-back a{color:var(--brand);font-weight:700}.au-back a:hover{text-decoration:underline}</style>
+</head>
+<body data-page="forgot">
+<main class="au-main">
+  <section class="au-card" id="cardForm">
+    <span class="au-bar" aria-hidden="true"></span>
+    <a class="au-logo" href="index.html" aria-label="FOR-X"><img src="assets/logo.png" alt="FOR-X" width="1200" height="539"></a>
+    <h1 class="au-h" data-i="title">Lupa Kata Sandi?</h1>
+    <p class="au-sub" data-i="sub">Masukkan email akun Anda. Kami akan mengirim link untuk membuat kata sandi baru.</p>
+    <form id="fgForm" novalidate>
+      <div class="f"><label for="fe"><span data-i="lEmail">Alamat Email</span> <i class="req">*</i></label><div class="inp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="fe" type="email" autocomplete="email" maxlength="254" data-ph="phEmail"></div></div>
+      <button class="au-submit" id="fsub" type="submit"><span id="fsubT" data-i="submit">Kirim Link Reset</span></button>
+      <div id="fmsg" role="alert" aria-live="polite"></div>
+    </form>
+    <p class="au-back"><a href="masuk.html" data-i="back">← Kembali ke halaman masuk</a></p>
+  </section>
+  <section class="au-card" id="cardDone" hidden>
+    <span class="au-bar" aria-hidden="true"></span>
+    <div class="au-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+    <h1 class="au-h" data-i="doneH">Periksa email Anda</h1>
+    <p class="au-sub" id="doneP"></p>
+    <p class="au-sub" data-i="doneNote" style="font-size:13px">Link berlaku 60 menit. Tidak menerima email? Periksa folder spam atau coba lagi.</p>
+    <a class="au-submit" href="masuk.html" data-i="back2">Kembali ke Halaman Masuk</a>
+    <button class="au-ghost" id="again" type="button" data-i="again">Kirim ulang ke email lain</button>
+  </section>
+</main>
+<script src="js/auth.js"></script>
+<script src="js/sandi.js"></script>
+</body>
+</html>

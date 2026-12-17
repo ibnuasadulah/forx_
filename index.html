@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR-X | Trading Community</title>
+<meta name="description" content="FOR-X adalah komunitas trading forex Indonesia: edukasi, sinyal, kalender ekonomi, terminal simulasi, dan diskusi sesama trader.">
+<link rel="canonical" href="__SITE_URL__/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FOR-X">
+<meta property="og:title" content="FOR-X | Trading Community">
+<meta property="og:description" content="FOR-X adalah komunitas trading forex Indonesia: edukasi, sinyal, kalender ekonomi, terminal simulasi, dan diskusi sesama trader.">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=20261204f">
+<style id="footer-css">
+/* Footer: horizontal columns on desktop */
+footer{border-top:1px solid var(--line);background:var(--surface);padding:48px 0 24px;color:var(--muted);font-size:14px}
+footer a{display:block;padding:4px 0}footer a:hover{color:var(--brand)}
+footer .logo{display:flex;color:var(--ink);padding:0 0 8px}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px;align-items:start;margin-bottom:28px}
+.fgrid h4{color:var(--ink);margin:0 0 12px;font-size:15px}.fgrid p{margin:8px 0}
+.fsub{color:var(--ink);font-weight:600}
+.soc{display:flex;flex-direction:row;gap:8px;flex-wrap:wrap}
+.soc a{display:inline-flex;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;align-items:center;justify-content:center;font-size:12px;font-weight:700;padding:0}
+.fbot{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.fbot span:last-child{display:flex;flex-direction:row;gap:18px}.fbot a{display:inline;padding:0}
+.risk{font-size:12px;margin:14px 0 0}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+</style>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#home" aria-label="FOR-X"><img class="logo-img" src="assets/logo.png" alt="FOR-X" width="1200" height="539"></a>
+  <button class="icon burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="links" id="links" aria-label="Main">
+    <div class="center">
+      <a href="#home" data-i="home">Beranda</a>
+      <a href="tentang.html" data-i="about">Tentang</a>
+      <div class="dd" id="dd"><button class="lk" id="ddb" aria-haspopup="true" aria-expanded="false"><span data-i="services">Layanan</span> <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-menu">
+  <a href="vip.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5z"/><path d="M6 21h12"/></svg></i><span><b>VIP Membership</b><small>Akses Eksklusif &amp; Mentoring</small></span></a>
+  <a href="academy.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></i><span><b>Trading Academy</b><small>Program Edukasi &amp; Pembelajaran Trading</small></span></a>
+  <a href="dashboard.html#kalender"><i class="dd-ic"><svg viewBox="0 0 24 24"><path d="M4 20V14M9 20V10M14 20v-6M19 20V8"/><path d="M4 9l5-4 4 3 6-5M15 3h4v4"/></svg></i><span><b>Market Intelligence</b><small>Market Outlook &amp; Analisis Pasar</small></span></a>
+  <a href="partnership.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><path d="M12 7l-3 3a2 2 0 0 0 3 2l1-1 5 5a2 2 0 0 1-3 3l-1-1"/><path d="M2 12l5-5 3 1 4-3 8 8-4 4M2 12l7 7a2 2 0 0 0 3 0"/></svg></i><span><b>FOR-X Partnership</b><small>Program Kemitraan &amp; Pengembangan Partner</small></span></a>
+  <a href="tools.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i><span><b>Trading Tools</b><small>Expert Advisor, Indikator &amp; Tools Trading</small></span></a>
+  <a href="artikel.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg></i><span><b>Artikel</b><small>Edukasi &amp; Analisa Pasar</small></span></a>
+</div></div>
+      <a href="glosarium.html" data-i="glossary">Glosarium</a>
+    </div>
+    <div class="right">
+      <button class="pill-btn" id="lang" title="Language"><span class="flag" id="flag" data-l="id"></span><span id="langTxt">ID</span></button>
+      <button class="icon" id="theme" title="Theme" aria-label="Toggle theme">☀</button>
+      <span id="auth"></span>
+    </div>
+  </nav></div></header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="p-home">
+  <section class="hero"><div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1><span data-i="h1a">Masa Depan Dimulai dari Langkah Berani.</span><br><span class="grad"><span data-i="h1b">Jadilah Bagian dari</span> <span id="typed">FOR-X</span><span class="caret" aria-hidden="true"></span></span></h1>
+        <p class="lead" data-i="h1p">Belajar, berdiskusi, dan berkembang bersama komunitas trader yang saling mendukung.</p>
+        <div class="cta"><a class="btn pill primary" href="vip.html"><span data-i="cta1">Mulai bersama kami</span> →</a><a class="btn pill ghost" href="tentang.html"><span data-i="cta2">Pelajari lebih lanjut</span> ↓</a></div>
+      </div>
+      <div class="hero-art"><picture><source media="(prefers-reduced-motion:reduce)" srcset="assets/hero.webp"><img class="hero-anim" src="assets/hero.webp" alt="Animasi tampilan aplikasi FOR-X" width="800" height="590" fetchpriority="high"></picture></div>
+    </div>
+    <div class="statbar">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><div><b>100+</b><span data-i="s1">Master copy trade</span></div></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6 20c0-4 3-6 6-6s6 2 6 6"/></svg><div><b>1000+</b><span data-i="s2">Follower copy trade</span></div></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 16l5-5 4 3 7-8"/></svg><div><b>100+</b><span data-i="inst">Instrumen trading</span></div></div>
+    </div>
+  </div></section>
+  <section class="about"><div class="wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="badge" data-i="abBadge">Tentang FOR-X</span>
+        <h2 class="about-h"><span data-i="abH1">Trading Lebih Terarah</span><br><span data-i="abH2">Bersama</span> <span class="grad">FOR-X</span></h2>
+        <p class="about-sub" data-i="abSub">Platform edukasi, analisis data real-time, dan komunitas trader modern Indonesia.</p>
+        <p class="about-p" data-i="abP">FOR-X hadir untuk merevolusi cara trader Indonesia memandang pasar keuangan global. Kami menggabungkan analisa teknikal presisi, fundamental makroekonomi, manajemen risiko terukur, dan teknologi indikator mutakhir agar setiap trader mampu mengambil keputusan secara mandiri, rasional, dan konsisten mendulang profit di pasar Forex &amp; Crypto.</p>
+        <div class="cta">
+          <a class="btn pill primary sm" href="vip.html"><span data-i="abB1">Akses Fitur VIP</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn pill ghost sm" href="glosarium.html"><span data-i="abB2">Kamus Istilah Trading</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5a1 1 0 0 1 1-1h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3zM22 5a1 1 0 0 0-1-1h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></a>
+        </div>
+      </div>
+      <div class="about-art"><img src="assets/about-hero.webp" alt="Komunitas trader FOR-X" width="532" height="354" loading="lazy"></div>
+    </div>
+    <div class="feat4" id="features"></div>
+    <div class="feat-cta"><a class="btn pill primary sm lg" href="vip.html"><span data-i="abCta">Lihat Penawaran VIP</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div></section>
+  <section class="founder"><div class="wrap fd2">
+    <div class="fd2-text">
+      <span class="fd2-tag"><i></i><span data-i="fdBadge">Visioner</span></span>
+      <h2 class="fd2-h"><span data-i="fdT1">Misi Saya:</span> <span class="grad" data-i="fdT2">Trader Lebih Siap Menghadapi Pasar.</span></h2>
+      <blockquote class="fd2-q"><p data-i="fdQ">"Banyak trader gagal bukan karena pasar terlalu sulit, tetapi karena belajar sendirian, tanpa arah, tanpa manajemen risiko, dan terburu-buru mengejar profit. Saya membangun FOR-X agar setiap trader punya tempat belajar yang jujur, terarah, dan tidak berjalan sendiri."</p></blockquote>
+      <p class="fd2-p" data-i="fdP">FOR-X adalah komunitas dan platform edukasi trading yang membantu trader Indonesia membangun dasar yang kuat, mulai dari analisa teknikal dan fundamental, manajemen risiko, hingga psikologi trading. Kami tidak menjanjikan profit instan. Fokus kami adalah disiplin, konsistensi, dan keputusan trading yang bisa Anda pertanggungjawabkan sendiri.</p>
+      <ul class="fd2-soc">
+        <li><a href="https://www.youtube.com/@Agung_Priyambada" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg><span data-i="fdYt">YouTube Channel</span></a></li>
+        <li><a href="https://www.instagram.com/agung_priyambada/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7"/></svg>Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@agungpriyambada" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M15 3c.3 2.4 2 4.1 4.5 4.3"/></svg>TikTok</a></li>
+      </ul>
+    </div>
+    <figure class="fd2-photo">
+      <div class="fd2-frame">
+        <svg class="fd2-sil" viewBox="0 0 200 260" aria-hidden="true"><circle cx="100" cy="80" r="42"/><path d="M20 260c0-60 36-98 80-98s80 38 80 98z"/></svg>
+        <img src="assets/founder.webp" alt="Agung Priyambada, Founder FOR-X" width="800" height="1000" loading="lazy" onerror="this.remove()">
+      </div>
+      <figcaption class="fd2-name"><b>Agung Priyambada</b><span data-i="fdRole">Founder FOR-X</span></figcaption>
+    </figure>
+  </div></section>
+  <section class="news"><div class="wrap">
+    <div class="news-head">
+      <div>
+        <span class="badge" data-i="arBadge">Wawasan &amp; Edukasi</span>
+        <h2 class="news-h"><span data-i="arT1">Artikel</span> <span class="grad" data-i="arT2">Terbaru.</span></h2>
+        <p class="news-sub" data-i="arSub">Perdalam wawasan trading Anda dengan analisa terkini, psikologi pasar, dan materi edukasi pilihan.</p>
+      </div>
+      <a class="btn pill ghost sm" href="artikel.html"><span data-i="allArt">Lihat Semua Artikel</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="news-grid" id="homeArt"></div>
+  </div></section>
+  <section class="duo-sec"><div class="wrap duo">
+    <article class="scard">
+      <i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></i>
+      <div class="seye" data-i="sgEy">Live Signal VIP</div>
+      <h3 data-i="sgH">Sinyal Akurat Setiap Hari.</h3>
+      <p data-i="sgP">Dapatkan rekomendasi posisi harian dari tim analis FOR-X dengan kalkulasi rasio Risk-Reward terukur, titik entry presisi, serta proteksi Stop Loss yang rasional.</p>
+      <div class="sfoot"><a class="btn pill primary sm" href="vip.html"><span data-i="sgBtn">Dapatkan Sinyal</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="sst"><i class="dot dim"></i><span data-i="sgSt">Update Harian</span></span></div>
+    </article>
+    <article class="scard">
+      <i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></i>
+      <div class="seye" data-i="ixEy">Tool Custom FOR-X</div>
+      <h3 data-i="ixH">Indikator Eksklusif FOR-X.</h3>
+      <p data-i="ixP">Gunakan indikator kustom algoritma FOR-X untuk membaca arah tren, konfirmasi momentum, serta titik pembalikan harga langsung di platform charting Anda.</p>
+      <div class="sfoot"><a class="btn pill primary sm" href="tools.html"><span data-i="ixBtn">Jelajahi Tools</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="sst"><i class="dot"></i><span data-i="ixSt">Tingkat Akurasi Tinggi</span></span></div>
+    </article>
+  </div></section>
+  <section class="ts-sec"><div class="wrap">
+    <div class="ts-head">
+      <div>
+        <span class="badge" data-i="tsBadge">Bukti Kepuasan Member</span>
+        <h2 class="ts-h"><span data-i="tsT1">Testimoni</span> <span class="grad" data-i="tsT2">FOR-X</span></h2>
+        <p class="ts-sub" data-i="tsSub">Ribuan trader telah merasakan kemudahan navigasi pasar bersama kami.</p>
+      </div>
+      <a class="btn pill primary sm" href="vip.html" data-i="tsBtn">Lihat Membership</a>
+    </div>
+    <div class="ts-grid" id="testi"></div>
+  </div></section>
+  <section class="fq-sec"><div class="wrap">
+    <div class="fq-head">
+      <span class="badge" data-i="fqBadge">Pertanyaan Umum</span>
+      <h2 class="fq-h"><span data-i="fqT1">Frequently Asked</span> <span class="grad" data-i="fqT2">Questions.</span></h2>
+      <p class="fq-sub" data-i="fqSub">Jawaban atas pertanyaan yang paling sering diajukan mengenai ekosistem dan fasilitas FOR-X.</p>
+    </div>
+    <div class="fq-list" id="faq"></div>
+    <div class="fq-foot">
+      <p data-i="fqAsk">Masih memiliki pertanyaan lain yang belum terjawab?</p>
+      <a class="btn pill ghost sm" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg> <span data-i="fqBtn">Hubungi Tim Support FOR-X</span></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- GENERIC PAGES (filled by JS) -->
+<div class="page" id="p-vip"><section><div class="wrap"><h2>VIP Signal & Mentoring</h2><div class="grid" id="plans"></div></div></section></div>
+<div class="page" id="p-articles"><section><div class="wrap"><h2 data-i="articles">Artikel</h2><div class="news-grid" id="allArtList"></div></div></section></div>
+<div class="page" id="p-tools"><section><div class="wrap"><h2>Tools</h2><div class="grid" id="toolList"></div>
+  <h3 style="margin-top:40px">Kalkulator lot</h3><div class="card" style="max-width:420px">
+  <label for="bal">Saldo ($)</label><input id="bal" type="number" value="1000"><label for="rk">Risiko (%)</label><input id="rk" type="number" value="1" step="0.1"><label for="sl">Stop loss (points)</label><input id="sl" type="number" value="200">
+  <p><b id="lot">Lot: 0.05</b><br><small>Perkiraan untuk pair dengan nilai point $1/lot.</small></p></div></div></section></div>
+<div class="page" id="p-contact"><section><div class="wrap">
+  <h2>Kontak &amp; Bantuan</h2>
+  <p style="color:var(--muted)">Pertanyaan umum, kerja sama IB, atau soal VIP? Kirim pesan dan tim kami akan membalas lewat email.</p>
+  <form id="contactForm" novalidate>
+    <label for="cn">Nama</label><input id="cn" autocomplete="name" maxlength="60">
+    <label for="ce">Email</label><input id="ce" type="email" autocomplete="email" maxlength="254">
+    <label for="ct">Topik</label><select id="ct"><option value="umum">Pertanyaan umum</option><option value="ib">Partnership IB</option><option value="vip">Keanggotaan VIP</option><option value="lainnya">Lainnya</option></select>
+    <label for="cx">Pesan</label><textarea id="cx" rows="5" maxlength="2000"></textarea>
+    <input id="cw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <p><button class="btn primary" id="cSend" style="width:100%">Kirim Pesan</button></p><div id="cm" role="status"></div>
+  </form>
+  <p class="note" style="text-align:center">Atau email langsung: <a href="mailto:forx.support@gmail.com">forx.support@gmail.com</a></p>
+</div></section></div>
+<div class="page" id="p-account"><section><div class="wrap"><h2 id="acT"></h2><div class="card" id="acB"></div><p><button class="btn" id="out">Keluar</button></p></div></section></div>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#home" aria-label="FOR-X"><img class="logo-img" src="assets/logo.png" alt="FOR-X" width="1200" height="539"></a>
+      <p class="fsub">Pusat Komunitas &amp; Edukasi Trading Modern</p>
+      <p>FOR-X adalah wadah komunitas untuk trader yang ingin mengasah analisa, memperkuat manajemen risiko, dan belajar secara bertahap.</p></div>
+    <div><h4>Navigasi</h4><a href="#home">Beranda</a><a href="tentang.html">Tentang Kami</a><a href="tools.html">Tools</a><a href="artikel.html">Artikel &amp; Edukasi</a><a href="glosarium.html">Glosarium</a></div>
+    <div><h4>Kategori Tools</h4><a href="tools.html">Expert Advisor (EA)</a><a href="tools.html">Indikator Khusus</a><a href="tools.html#kalkulator">Kalkulator Lot</a><a href="tools.html#session-clock">Session Clock</a></div>
+    <div><h4>Komunitas</h4><a href="https://t.me/forxtraderindo" target="_blank" rel="noopener">Telegram</a><a href="https://discord.gg/ZasqAdgcRM" target="_blank" rel="noopener">Discord</a></div>
+    <div><h4>Ikuti Kami</h4><div class="soc"><a href="mailto:forx.support@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></a><a href="https://www.youtube.com/@Agung_Priyambada" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></a><a href="https://www.instagram.com/agung_priyambada/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7"/></svg></a><a href="https://www.tiktok.com/@agungpriyambada" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M15 3c.3 2.4 2 4.1 4.5 4.3"/></svg></a></div></div>
+  </div>
+  <div class="fbot"><span>© 2027 FOR-X</span><span><a href="syarat.html">Syarat &amp; Ketentuan</a><a href="privasi.html">Kebijakan Privasi</a></span></div>
+  <p class="risk"><b>Disclaimer Risiko:</b> Seluruh konten, diskusi, dan analisis di komunitas FOR-X hanya bersifat edukasi dan informasi, bukan saran keuangan (<i>not financial advice</i>). Trading berisiko tinggi dan dapat menyebabkan kerugian modal; tidak ada jaminan profit. Pengelola FOR-X tidak bertanggung jawab atas kerugian trading yang dialami anggota.</p>
+</div></footer>
+
+<script>
+(function(){var v=document.getElementById('heroVideo');if(v&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();}})();
+</script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

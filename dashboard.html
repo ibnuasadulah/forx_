@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | FOR-X</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/dashboard.css?v=20261204h">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Menu dashboard">
+    <a class="side-logo" href="index.html" aria-label="FOR-X"><img src="assets/logo.png" alt="FOR-X" height="40" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'FOR-X'}))"></a>
+    <nav id="nav"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="top">
+      <button class="ib" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="top-r">
+        <button class="ib" id="themeBtn" aria-label="Ganti tema"></button>
+        <div class="pop-wrap"><button class="ib" id="bellBtn" aria-label="Notifikasi" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button>
+          <span class="bdot" id="bellDot" hidden></span>
+          <div class="pop npop" id="bellPop" hidden><b>Notifikasi</b><div id="bellList"><p>Belum ada notifikasi baru.</p></div></div></div>
+        <div class="pop-wrap"><button class="user" id="userBtn" aria-expanded="false"><span class="av" id="av">?</span><span class="un"><b id="uName">-</b><small>Member ▾</small></span></button>
+          <div class="pop" id="userPop" hidden><p class="pw" id="uWho"></p><p class="pm" id="uMail"></p><a href="#profil">Profil Saya</a><a href="admin.html" id="uAdmin" hidden>Panel Admin</a><a href="index.html">Kembali ke Beranda</a><a href="vip.html">Fasilitas VIP</a><button type="button" id="logout">Keluar</button></div></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section class="view" id="v-dashboard">
+        <div class="grid">
+          <div class="col">
+            <div class="card hello"><div class="hello-art" id="helloArt" aria-hidden="true"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path class="ha-ghost" d="M0 100 C60 100 90 40 160 50 S260 100 320 60 S380 10 400 0"/><path class="ha-line" id="helloLine" pathLength="1" d="M0 100 C60 100 90 40 160 50 S260 100 320 60 S380 10 400 0"/></svg><i class="ha-dot" id="helloDot"></i></div>
+              <small>Selamat datang kembali,</small>
+              <h1><span id="hName">-</span> <em class="tag">Member</em></h1>
+              <p>Tetap disiplin, kelola risiko, dan biarkan profit yang berbicara.</p></div>
+
+            <!-- Broker Partnership (dipindah dari beranda; dropdown Deposit & Withdraw di pojok kanan atas) -->
+            <div class="card bpd" id="bpd">
+              <div class="bpd-dd" id="bpdDd">
+                <button class="bpd-tg" id="bpdTg" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="bpdMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7V6a2 2 0 0 1 2-2h10M16 13.5h.01"/></svg>Deposit &amp; Withdraw<svg class="bpd-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <!-- GANTI href Deposit & Withdraw di bawah dengan alamat portal klien broker yang sebenarnya -->
+                <div class="bpd-mn" id="bpdMenu" role="menu" hidden>
+                  <a role="menuitem" class="bpd-it" id="brDeposit" href="https://www.quickpro.co.id/s/clickregistrasi" target="_blank" rel="noopener"><i class="dep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></i><span><b>Deposit</b><small>Isi saldo</small></span></a>
+                  <a role="menuitem" class="bpd-it" id="brWithdraw" href="https://www.quickpro.co.id/s/clickregistrasi" target="_blank" rel="noopener"><i class="wd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg></i><span><b>Withdraw</b><small>Tarik dana</small></span></a>
+                </div>
+              </div>
+              <div class="bpd-main">
+                <span class="bpd-badge">Broker Partnership</span>
+                <h2 class="bpd-h">Mulai <em>Trading.</em></h2>
+                <p class="bpd-p">Buka akun di broker partner FOR-X dan mulai trading dengan proses deposit dan withdraw yang mudah.</p>
+                <figure class="bpd-quote">
+                  <div class="bpd-rate"><span class="bpd-stars" role="img" aria-label="4.9 dari 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bpdHs"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><path fill="url(#bpdHs)" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><b>4.9 / 5.0</b></div>
+                  <blockquote>“Mantap, proses deposit dan withdraw di broker-broker rekomendasi FOR-X super lancar dan spread sangat tipis.”</blockquote>
+                  <figcaption>- Sarki (Trader FOR-X)</figcaption>
+                </figure>
+              </div>
+              <div class="bpd-side">
+                <a class="btn bpd-open" href="https://www.quickpro.co.id/s/clickregistrasi" target="_blank" rel="noopener">Buka Akun Trading<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                <span class="bpd-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>Broker Legal &amp; Teregulasi</span>
+              </div>
+            </div>
+
+            <div class="stats">
+              <div class="card stat"><i class="si"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></svg></i><small>Equity</small><b id="sEq">$0.00</b><em id="sEqN">Data belum tersedia</em></div>
+              <div class="card stat"><i class="si"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l3-4 3 3 5-7"/></svg></i><small>Total Profit</small><b id="sPr">$0.00</b><em id="sPrN">&nbsp;</em></div>
+              <div class="card stat"><i class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></i><small>Win Rate</small><b id="sWr">0.00<span>%</span></b><em id="sWrN">&nbsp;</em></div>
+              <div class="card stat"><i class="si"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></i><small>Total Trades</small><b id="sTr">0</b><em id="sTrN">&nbsp;</em></div>
+            </div>
+
+            <div class="two">
+              <div class="card"><div class="ch"><h2>Performa Trading</h2>
+                <label class="sel"><select id="range" aria-label="Rentang waktu"><option value="7">7 Hari Terakhir</option><option value="30" selected>30 Hari Terakhir</option><option value="90">90 Hari Terakhir</option><option value="0">Semua</option></select></label>
+                <span class="lgs"><button type="button" class="lg on" data-m="profit" aria-pressed="true"><i></i>Profit</button><button type="button" class="lg" data-m="equity" aria-pressed="false"><i class="b"></i>Equity</button></span></div>
+                <div class="plot" id="perf"></div></div>
+              <div class="card"><div class="ch"><h2>Distribusi Instrumen</h2></div><div class="plot" id="dist"></div></div>
+            </div>
+            <div class="card"><div class="ch"><h2>Lencana Pencapaian</h2><span class="mut" id="bCount"></span></div>
+              <div class="bgrid" id="bGrid"></div><small class="mut note">Dihitung dari Jurnal Trading Anda.</small></div>
+          </div>
+
+          <div class="col side-col">
+            <div class="card"><h2>Waktu Server</h2><small class="mut">Waktu Lokal Anda</small>
+              <div class="clock" id="clock">--.--.--</div><small class="mut" id="date"></small>
+              <hr><small class="cap">Sesi Pasar Aktif</small><div id="sessActive"></div></div>
+            <div class="card"><div class="ch"><h2>Kalender Ekonomi</h2><a class="lnk" href="#kalender">Lihat Semua ›</a></div><div class="cal" id="calSmall"></div></div>
+            <div class="card"><div class="ch"><h2>Sinyal Terbaru</h2><a class="lnk" href="#sinyal">Lihat Semua ›</a></div>
+              <div id="sigSmall"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHART & TRADING -->
+      <section class="view" id="v-trading" hidden>
+        <h1 class="vt">Chart</h1><p class="mut">Pantau chart pasar dan latihan Buy/Sell di akun demo. Tidak memakai uang asli.</p>
+        <div class="card tcard">
+          <div class="tc-top"><i class="tc-ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg></i>
+            <div><h2>Terminal Trading Demo</h2><p class="mut">Tampil di layar penuh: chart, order Jual/Beli, Stop Loss, Take Profit, dan daftar posisi. Harga pasar simulasi untuk kripto, forex, logam, dan saham AS. Menggunakan saldo demo, tanpa uang asli.</p></div>
+            <button type="button" class="btn tc-go" id="trGo">Buka Terminal ↗</button></div>
+          <div class="tc-st"><div><small>Saldo demo</small><b id="tcBal">-</b></div><div><small>Posisi terbuka</small><b id="tcPos">-</b></div><div><small>Trade selesai</small><b id="tcTr">-</b></div><div><small>Profit / Loss</small><b id="tcPl">-</b></div></div>
+          <small class="mut">Akun demo tersimpan di browser ini. Terminal dibuka di tab baru di komputer, dan di tab yang sama di HP.</small>
+        </div>
+      </section>
+
+      <!-- WAKTU PASAR -->
+      <section class="view" id="v-waktu" hidden>
+        <h1 class="vt">Waktu Pasar</h1><p class="mut">Jam sesi reguler dalam WIB. Bergeser satu jam mengikuti perubahan musim (DST) di AS, Eropa, dan Australia.</p>
+        <div class="card"><div id="sessAll"></div></div>
+      </section>
+
+      <!-- KALENDER -->
+      <section class="view" id="v-kalender" hidden>
+        <h1 class="vt">Kalender Ekonomi</h1><p class="mut">Jadwal rilis berita minggu ini. Data dari Forex Factory. Waktu dalam WIB.</p>
+        <div class="card"><div class="cal-f"><label class="sel"><select id="calCur" aria-label="Mata uang"></select></label>
+          <span class="trtabs" id="calImp"><button type="button" class="on" data-i="2">Sedang + Tinggi</button><button type="button" data-i="3">Tinggi</button><button type="button" data-i="1">Semua</button></span>
+          <a class="lnk" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Buka di Forex Factory ›</a></div>
+          <div class="cal tall" id="calBig"></div></div>
+      </section>
+
+      <!-- FORUM KOMUNITAS -->
+      <section class="view" id="v-forum" hidden>
+        <div class="fm-head"><div><h1 class="vt">Forum Komunitas</h1><p class="mut">Obrolan grup untuk semua member FOR-X, boleh dengan gambar. Dilarang spam, penipuan, atau konten yang melanggar hukum.</p></div></div>
+        <div class="card fm dc" id="fm">
+          <section class="fm-chat" id="fmChat">
+            <header class="fm-top"><span class="fm-gi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 010 5.6M18 14.4c1.7.9 3 2.7 3 5.6"/></svg></span>
+              <div class="fm-tt"><b>Grup Komunitas</b><small>Semua member FOR-X. Pesan terlihat oleh semua orang.</small></div>
+              </header>
+            <p class="fm-rk" role="note"><b>Disclaimer Risiko:</b> Konten dan diskusi di forum ini hanya edukasi dan informasi, bukan saran keuangan (<i>not financial advice</i>). Pengelola tidak bertanggung jawab atas kerugian trading anggota.</p>
+            <div class="fm-mw"><div class="fm-msgs" id="fmMsgs" aria-live="polite"></div>
+              <button type="button" class="fm-jump" id="fmJump" hidden><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span id="fmJumpN">Ke pesan terbaru</span></button></div>
+            <div class="fm-prev" id="fmPrev" hidden><img id="fmPrevImg" alt="Pratinjau gambar"><button type="button" id="fmPrevX" aria-label="Hapus gambar">×</button></div>
+            <p class="fm-err" id="fmErr" hidden></p>
+            <form class="fm-form" id="fmForm"><input type="file" id="fmFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              <button type="button" class="ib" id="fmAttach" aria-label="Lampirkan gambar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 9"/></svg></button>
+              <textarea id="fmText" rows="1" maxlength="2000" placeholder="Tulis pesan ke grup…" aria-label="Pesan"></textarea>
+              <button class="btn" id="fmSend" type="submit">Kirim</button></form>
+          </section>
+        </div>
+      </section>
+
+      <!-- BANTUAN: chat pribadi member <-> admin -->
+      <section class="view" id="v-bantuan" hidden>
+        <div class="fm-head"><div><h1 class="vt">Bantuan &amp; Kontak</h1><p class="mut">Chat pribadi dengan tim FOR-X. Hanya Anda dan admin yang bisa melihat percakapan ini. Kami membalas dalam 1x24 jam kerja.</p></div></div>
+        <div class="card fm dc" id="sp">
+          <section class="fm-chat">
+            <header class="fm-top"><span class="fm-gi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+              <div class="fm-tt"><b>Tim FOR-X</b><small>Chat pribadi, hanya Anda dan admin</small></div></header>
+            <div class="fm-mw"><div class="fm-msgs" id="spMsgs" aria-live="polite"></div></div>
+            <p class="fm-err" id="spErr" hidden></p>
+            <form class="fm-form" id="spForm"><textarea id="spText" rows="1" maxlength="2000" placeholder="Tulis pertanyaan atau kendala Anda…" aria-label="Pesan"></textarea>
+              <button class="btn" id="spSend" type="submit">Kirim</button></form>
+          </section>
+        </div>
+      </section>
+
+      <!-- SINYAL VIP -->
+      <section class="view" id="v-event" hidden>
+        <h1 class="vt">Event &amp; Webinar</h1><p class="mut">Jadwal event dan webinar dari tim FOR-X, gratis untuk semua member. Waktu dalam WIB.</p>
+        <div class="card"><div class="cal-f"><span class="trtabs" id="evtFilter"><button type="button" class="on" data-f="up">Mendatang</button><button type="button" data-f="past">Selesai</button><button type="button" data-f="all">Semua</button></span>
+          <button type="button" class="btn ghost sm" id="evtReload" style="margin-left:auto"><svg class="rl-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span>Muat ulang</span></button></div>
+          <div class="evt-list" id="evtBig"></div></div>
+      </section>
+
+      <section class="view" id="v-sinyal" hidden>
+        <h1 class="vt">Sinyal VIP</h1><p class="mut">Setup trading dari tim FOR-X, gratis untuk semua member. Waktu dalam WIB. Ini bahan edukasi dan informasi, bukan saran keuangan (not financial advice) maupun ajakan membeli atau menjual. Trading berisiko dan tidak ada jaminan profit; pengelola tidak bertanggung jawab atas kerugian trading anggota.</p>
+        <div class="card sig-src" id="sigSrcCard" hidden><div class="ch"><h2>Sumber Sinyal Lainnya</h2></div>
+          <p class="mut">Website dan kanal sinyal resmi milik FOR-X. Terbuka di tab baru.</p>
+          <div class="src-grid" id="sigSrc"></div></div>
+        <div class="card"><div class="cal-f"><span class="trtabs" id="sigFilter"><button type="button" class="on" data-f="all">Semua</button><button type="button" data-f="aktif">Aktif</button></span>
+          <button type="button" class="btn ghost sm" id="sigReload" style="margin-left:auto"><svg class="rl-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span>Muat ulang</span></button></div>
+          <div class="sig-list" id="sigBig"></div></div>
+      </section>
+
+      <!-- JURNAL -->
+      <section class="view" id="v-jurnal" hidden>
+        <h1 class="vt">Jurnal Trading</h1><p class="mut">Setiap posisi yang Anda tutup di Chart &amp; Trading otomatis tercatat di sini dan tidak dapat dihapus. Anda juga bisa menambah transaksi manual. Data ini mengisi statistik di Dashboard dan tersimpan di akun Anda.</p>
+        <div class="card"><form id="jf" class="jf" novalidate>
+          <label>Tanggal<input id="jD" type="date" required></label>
+          <label>Pair<input id="jP" placeholder="XAUUSD" maxlength="12" required></label>
+          <label>Arah<select id="jS"><option value="BUY">Buy</option><option value="SELL">Sell</option></select></label>
+          <label>Lot<input id="jL" type="number" step="0.01" min="0.01" placeholder="0.10" required></label>
+          <label>Profit / Loss (USD)<input id="jR" type="number" step="0.01" placeholder="25.50" required></label>
+          <label class="wide">Catatan (opsional)<input id="jN" maxlength="120" placeholder="Alasan entry, emosi, evaluasi"></label>
+          <button class="btn" type="submit">Simpan Transaksi</button><p class="err" id="jE" role="alert" hidden></p></form></div>
+        <div class="card"><div class="ch"><h2>Saldo Awal</h2></div><p class="bf" style="margin:0"><b id="balShow" style="font-size:20px;color:var(--ink)">-</b><small class="mut">Dipakai untuk menghitung Equity.</small></p></div>
+        <div class="card"><div class="ch"><h2>Riwayat Transaksi</h2></div><div class="tw"><table id="jt"><thead><tr><th>Tanggal</th><th>Pair</th><th>Arah</th><th>Lot</th><th>P/L</th><th>Catatan</th></tr></thead><tbody></tbody></table></div><p class="empty" id="jEmpty">Belum ada transaksi.</p></div>
+      </section>
+
+      <!-- PROFIL -->
+      <section class="view" id="v-profil" hidden>
+        <div class="pf">
+          <div class="card pf-head">
+            <div class="ring"><span class="pf-av" id="pfAv"></span><button class="cam" id="camBtn" type="button" aria-label="Ganti foto profil"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg></button><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden></div>
+            <h1 id="pfName"></h1><p id="pfMail" class="mut"></p><small class="since" id="pfSince"></small>
+            <button class="pf-del" id="delPhoto" type="button" hidden>Hapus foto profil</button>
+          </div>
+          <div class="card comp"><div class="ch"><h2>Kelengkapan Profil</h2><b id="cPct">0%</b></div>
+            <div class="bar"><i id="cBar"></i></div><ul id="cList"></ul></div>
+          <div class="card list">
+            <a class="row" href="#akun"><i class="ri"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></i><span><b>Pengaturan Akun</b><small>Ubah informasi pribadi &amp; password</small></span><svg class="chv" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+            <a class="row" href="#keamanan"><i class="ri"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><span><b>Keamanan</b><small>Autentikasi dua langkah &amp; sesi aktif</small></span><svg class="chv" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+            <a class="row" href="syarat.html"><i class="ri"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></i><span><b>Syarat &amp; Ketentuan</b><small>Aturan resmi FOR-X</small></span><svg class="chv" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+            <a class="row" href="privasi.html"><i class="ri"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/></svg></i><span><b>Kebijakan Privasi</b><small>Bagaimana data Anda dikelola</small></span><svg class="chv" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+          </div>
+          <p class="appv">FOR-X APP<small>Version 1.0.0</small></p>
+        </div>
+      </section>
+
+      <section class="view" id="v-vip" hidden><div class="pf">
+        <a class="back" href="#profil">‹ Profil Saya</a><h1 class="vt">VIP Member</h1>
+        <div class="card vipc"><span class="tag" id="vipState">Member</span><h2>Akses penuh fitur premium</h2>
+          <ul class="chk"><li>Modul video terstruktur</li><li>Setup harian emas &amp; forex</li><li>Indikator eksklusif MT5</li><li>Grup diskusi privat &amp; live session</li></ul>
+          <a class="btn" href="vip.html">Lihat Fasilitas VIP</a></div></div></section>
+
+      <section class="view" id="v-akun" hidden><div class="pf">
+        <a class="back" href="#profil">‹ Profil Saya</a><h1 class="vt">Pengaturan Akun</h1>
+        <div class="card"><h2>Informasi Pribadi</h2>
+          <form id="pForm" class="fm-grid" novalidate>
+            <label>Nama lengkap<input id="aName" maxlength="60" autocomplete="name" required></label>
+            <label>Email<input id="aMail" disabled></label>
+            <label>Nomor telepon / WhatsApp<input id="aPhone" inputmode="tel" autocomplete="tel" required></label>
+            <p class="fmsg" id="pMsg" hidden role="alert"></p><button class="btn" type="submit">Simpan Perubahan</button></form></div>
+        <div class="card"><h2>Ubah Kata Sandi</h2>
+          <form id="wForm" class="fm-grid" novalidate>
+            <label>Kata sandi saat ini<span class="pw-field"><input id="wCur" type="password" autocomplete="current-password" maxlength="128"><button type="button" class="pw-eye" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="e-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.7C3.9 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
+            <label>Kata sandi baru<span class="pw-field"><input id="wNew" type="password" autocomplete="new-password" maxlength="128" placeholder="Min. 8 karakter"><button type="button" class="pw-eye" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="e-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.7C3.9 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
+            <label>Ulangi kata sandi baru<span class="pw-field"><input id="wNew2" type="password" autocomplete="new-password" maxlength="128"><button type="button" class="pw-eye" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="e-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.7C3.9 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
+            <p class="fmsg" id="wMsg" hidden role="alert"></p><button class="btn" type="submit">Ubah Kata Sandi</button></form></div>
+      </div></section>
+
+      <section class="view" id="v-keamanan" hidden><div class="pf">
+        <a class="back" href="#profil">‹ Profil Saya</a><h1 class="vt">Keamanan</h1>
+        <div class="card sec"><div><h2>Autentikasi Dua Langkah</h2><p class="mut">Lapisan keamanan tambahan saat masuk.</p></div><span class="pill">SEGERA HADIR</span></div>
+        <div class="card"><h2>Perangkat Aktif</h2><p class="mut">Perangkat yang sedang masuk ke akun Anda.</p><ul class="sl" id="sList"><li class="mut">Memuat…</li></ul></div>
+        <div class="card"><h2>Keluar dari Semua Perangkat</h2><p class="mut">Jika Anda curiga ada yang memakai akun Anda, keluarkan semua perangkat. Anda perlu masuk kembali.</p>
+          <p class="fmsg" id="kMsg" hidden role="alert"></p><button class="btn ghost" id="outAll" type="button">Keluar dari Semua Perangkat</button></div>
+      </div></section>
+
+      <section class="view" id="v-syarat" hidden><div class="pf doc">
+        <a class="back" href="#profil">‹ Profil Saya</a><h1 class="vt">Syarat &amp; Ketentuan</h1>
+        <div class="card"><p class="draft">Draf awal. Mohon tinjau dan sesuaikan dengan kebijakan resmi FOR-X (sebaiknya bersama penasihat hukum) sebelum dipublikasikan.</p>
+          <h3>1. Tentang layanan</h3><p>FOR-X adalah komunitas dan platform edukasi trading. Seluruh materi, analisa, dan sinyal bersifat edukasi dan bukan ajakan atau jaminan untuk membeli atau menjual instrumen apa pun.</p>
+          <h3>2. Disclaimer Risiko</h3><p>Seluruh konten, diskusi, dan analisis di komunitas FOR-X hanya bersifat edukasi dan informasi, bukan saran keuangan (not financial advice). Trading forex, emas, dan instrumen lain berisiko tinggi dan dapat menyebabkan kerugian modal. Tidak ada jaminan profit. Keputusan trading sepenuhnya menjadi tanggung jawab Anda, dan pengelola FOR-X tidak bertanggung jawab atas kerugian trading yang dialami anggota.</p>
+          <h3>3. Akun</h3><p>Anda wajib memberikan data yang benar, menjaga kerahasiaan kata sandi, dan bertanggung jawab atas aktivitas di akun Anda. Satu orang untuk satu akun.</p>
+          <h3>4. Perilaku</h3><p>Dilarang menyebarkan spam, penipuan, atau konten yang melanggar hukum di komunitas. Akun dapat dibatasi atau dihapus bila melanggar aturan.</p>
+          <h3>5. Keanggotaan VIP</h3><p>Keanggotaan VIP saat ini gratis untuk semua anggota yang memiliki akun. Fasilitas dapat berubah sewaktu-waktu sesuai informasi pada halaman VIP.</p>
+          <h3>6. Perubahan</h3><p>Ketentuan ini dapat diperbarui sewaktu-waktu. Penggunaan layanan setelah perubahan berarti Anda menyetujuinya.</p></div>
+      </div></section>
+
+      <section class="view" id="v-privasi" hidden><div class="pf doc">
+        <a class="back" href="#profil">‹ Profil Saya</a><h1 class="vt">Kebijakan Privasi</h1>
+        <div class="card"><p class="draft">Draf awal. Mohon tinjau dan sesuaikan dengan praktik pengelolaan data FOR-X yang sebenarnya sebelum dipublikasikan.</p>
+          <h3>Data yang kami kumpulkan</h3><p>Nama, alamat email, nomor telepon/WhatsApp, dan kata sandi (disimpan dalam bentuk hash, bukan teks asli).</p>
+          <h3>Penggunaan data</h3><p>Untuk membuat dan mengelola akun, memberikan akses fitur member, menghubungi Anda terkait layanan, dan menjaga keamanan akun.</p>
+          <h3>Data jurnal trading</h3><p>Catatan di Jurnal Trading dan foto profil saat ini disimpan di browser perangkat Anda, bukan di server.</p>
+          <h3>Berbagi data</h3><p>Kami tidak menjual data pribadi Anda. Data hanya dibagikan bila diwajibkan oleh hukum.</p>
+          <h3>Hak Anda</h3><p>Anda dapat mengubah data profil dan kata sandi di Pengaturan Akun, atau meminta penghapusan akun melalui forx.support@gmail.com.</p></div>
+      </div></section>
+
+      <!-- PLACEHOLDER -->
+      <section class="view" id="v-soon" hidden>
+        <h1 class="vt" id="soonT"></h1>
+        <div class="card soon"><p id="soonP"></p><a class="btn ghost" href="#dashboard">Kembali ke Dashboard</a></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/cloud.js?v=2"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js?v=20261204e"></script>
+<script src="js/trcard.js"></script>
+<script src="js/kalender.js?v=20261202c"></script>
+<script src="js/news-feed.js?v=20261204a"></script>
+<script src="js/sinyal.js?v=20261204a"></script>
+<script src="js/berita.js?v=20261204a"></script>
+<script src="js/event.js?v=20261125k"></script>
+<script src="js/forum.js?v=20261201c"></script>
+<script src="js/bantuan.js?v=20261127a"></script>
+<script>
+/* Hello banner: draw-on line + running dot (one timeline drives both) */
+(function(){
+  var art=document.getElementById('helloArt'),ln=document.getElementById('helloLine'),dot=document.getElementById('helloDot');
+  if(!art||!ln||!dot)return;
+  var L=ln.getTotalLength(),DRAW=3600,HOLD=1200,FADE=500,T=DRAW+HOLD+FADE;
+  ln.style.strokeDasharray='1';
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){ln.style.strokeDashoffset='0';dot.style.display='none';return;}
+  var t0=performance.now();
+  function ease(x){return .5-Math.cos(Math.PI*x)/2}
+  function frame(now){
+    var t=(now-t0)%T,p=ease(Math.min(t/DRAW,1)),op=t>DRAW+HOLD?1-(t-DRAW-HOLD)/FADE:1;
+    var pt=ln.getPointAtLength(L*p);
+    ln.style.strokeDashoffset=String(1-p);
+    dot.style.left=(pt.x/400*100)+'%';dot.style.top=(pt.y/120*100)+'%';
+    ln.style.opacity=op;dot.style.opacity=op;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Buat Kata Sandi Baru | FOR-X</title>
+<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=20261204f">
+<link rel="stylesheet" href="css/masuk.css?v=20261204d">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>.au-main{min-height:100vh;justify-content:center}.au-ok-ic{display:grid;place-items:center;width:56px;height:56px;margin:4px auto 16px;border-radius:50%;background:var(--glow)}.au-ok-ic svg{width:28px;height:28px;fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.au-back{margin:22px 0 0;text-align:center;font-size:14px}.au-back a{color:var(--brand);font-weight:700}.au-back a:hover{text-decoration:underline}</style>
+</head>
+<body data-page="reset">
+<main class="au-main">
+  <section class="au-card" id="cardForm" hidden>
+    <span class="au-bar" aria-hidden="true"></span>
+    <a class="au-logo" href="index.html" aria-label="FOR-X"><img src="assets/logo.png" alt="FOR-X" width="1200" height="539"></a>
+    <h1 class="au-h" data-i="title">Buat Kata Sandi Baru</h1>
+    <p class="au-sub" data-i="sub">Pilih kata sandi baru untuk akun FOR-X Anda.</p>
+    <form id="rsForm" novalidate>
+      <div class="f"><label for="fw"><span data-i="lPass">Kata Sandi Baru</span> <i class="req">*</i></label><div class="inp plain"><input id="fw" type="password" autocomplete="new-password" minlength="8" maxlength="72" data-ph="phPass"><button class="eye" type="button" aria-label="Tampilkan sandi" data-for="fw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div></div>
+      <div class="f"><label for="fc"><span data-i="lConf">Konfirmasi Sandi</span> <i class="req">*</i></label><div class="inp plain"><input id="fc" type="password" autocomplete="new-password" maxlength="72" data-ph="phConf"><button class="eye" type="button" aria-label="Tampilkan sandi" data-for="fc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div></div>
+      <button class="au-submit" id="fsub" type="submit"><span id="fsubT" data-i="submit">Simpan Kata Sandi</span></button>
+      <div id="fmsg" role="alert" aria-live="polite"></div>
+    </form>
+  </section>
+  <section class="au-card" id="cardOk" hidden>
+    <span class="au-bar" aria-hidden="true"></span>
+    <div class="au-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></div>
+    <h1 class="au-h" data-i="okH">Kata sandi diperbarui</h1>
+    <p class="au-sub" data-i="okP">Kata sandi Anda berhasil diubah. Semua perangkat lain telah dikeluarkan. Silakan masuk dengan kata sandi baru.</p>
+    <a class="au-submit" href="masuk.html" data-i="okGo">Masuk ke Akun</a>
+  </section>
+  <section class="au-card" id="cardBad" hidden>
+    <span class="au-bar" aria-hidden="true"></span>
+    <h1 class="au-h" data-i="badH">Link tidak valid</h1>
+    <p class="au-sub" id="badP" data-i="badP">Link reset ini tidak valid, sudah dipakai, atau sudah kedaluwarsa.</p>
+    <a class="au-submit" href="lupa-sandi.html" data-i="badGo">Minta Link Baru</a>
+    <p class="au-back"><a href="masuk.html" data-i="back">← Kembali ke halaman masuk</a></p>
+  </section>
+</main>
+<script src="js/auth.js"></script>
+<script src="js/sandi.js"></script>
+</body>
+</html>

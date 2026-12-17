@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* Hubungi Kami -> chat bantuan pribadi di dashboard. Tambahkan ?info=1 untuk membuka halaman kontak lama. */
+if(!/[?&]info=1/.test(location.search)){var _u=null;try{_u=JSON.parse(localStorage.getItem('session'))}catch(e){}location.replace(_u&&_u.name?'dashboard.html#bantuan':'masuk.html?next=dashboard.html%23bantuan')}</script>
+<title>Kontak &amp; Bantuan | FOR-X</title>
+<meta name="description" content="Hubungi tim FOR-X untuk bantuan, pertanyaan, atau kerja sama.">
+<link rel="canonical" href="__SITE_URL__/kontak.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FOR-X">
+<meta property="og:title" content="Kontak &amp; Bantuan | FOR-X">
+<meta property="og:description" content="Hubungi tim FOR-X untuk bantuan, pertanyaan, atau kerja sama.">
+<meta property="og:url" content="__SITE_URL__/kontak.html">
+<meta property="og:image" content="__SITE_URL__/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=20261204f">
+<link rel="stylesheet" href="css/kontak.css?v=20261204d">
+<style id="footer-css">
+/* Footer: horizontal columns on desktop */
+footer{border-top:1px solid var(--line);background:var(--surface);padding:48px 0 24px;color:var(--muted);font-size:14px}
+footer a{display:block;padding:4px 0}footer a:hover{color:var(--brand)}
+footer .logo{display:flex;color:var(--ink);padding:0 0 8px}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px;align-items:start;margin-bottom:28px}
+.fgrid h4{color:var(--ink);margin:0 0 12px;font-size:15px}.fgrid p{margin:8px 0}
+.fsub{color:var(--ink);font-weight:600}
+.soc{display:flex;flex-direction:row;gap:8px;flex-wrap:wrap}
+.soc a{display:inline-flex;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;align-items:center;justify-content:center;font-size:12px;font-weight:700;padding:0}
+.fbot{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.fbot span:last-child{display:flex;flex-direction:row;gap:18px}.fbot a{display:inline;padding:0}
+.risk{font-size:12px;margin:14px 0 0}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+</style>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html" aria-label="FOR-X"><img class="logo-img" src="assets/logo.png" alt="FOR-X" width="1200" height="539"></a>
+  <button class="icon burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="links" id="links" aria-label="Main">
+    <div class="center">
+      <a href="index.html#home" data-i="home">Beranda</a>
+      <a href="tentang.html" data-i="about">Tentang</a>
+      <div class="dd" id="dd"><button class="lk" id="ddb" aria-haspopup="true" aria-expanded="false"><span data-i="services">Layanan</span> <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-menu">
+      <a href="vvip.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5z"/></svg></i><span><b>VIP Membership</b><small>Akses Eksklusif &amp; Mentoring</small></span></a>
+  <a href="academy.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></i><span><b>Trading Academy</b><small>Program Edukasi &amp; Pembelajaran Trading</small></span></a>
+  <a href="#"><i class="dd-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></i><span><b>Market Intelligence</b><small>Market Outlook &amp; Analisis Pasar</small></span></a>
+  <a href="artikel.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg></i><span><b data-i="articles">Artikel</b><small>Edukasi &amp; News Terbaru</small></span></a>
+  <a href="partnership.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></i><span><b>FOR-X Partnership</b><small>Program Kemitraan &amp; Pengembangan Partner</small></span></a>
+  <a href="tools.html"><i class="dd-ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i><span><b>Tools</b><small>Expert Advisor,Indikator &amp; Tools Trading</small></span></a>
+      </div></div>
+      <a href="glosarium.html" data-i="glossary">Glosarium</a>
+    </div>
+    <div class="right">
+      <button class="pill-btn" id="lang" title="Language"><span class="flag" id="flag" data-l="id"></span><span id="langTxt">ID</span></button>
+      <button class="icon" id="theme" title="Theme" aria-label="Toggle theme">☀</button>
+      <span id="auth"></span>
+    </div>
+  </nav></div></header>
+<main>
+<section class="kt-hero"><div class="wrap">
+  <span class="badge glow" data-i="kBadge">PUSAT BANTUAN</span>
+  <h1 class="kt-h1"><span data-i="kH1">Hubungi</span> <span class="grad" data-i="kH2">Kami</span></h1>
+  <p class="kt-sub" data-i="kSub"></p>
+
+  <div class="kt-card rv">
+    <div class="kt-info">
+      <h2 data-i="iT">Informasi Kontak Resmi</h2>
+      <p data-i="iP"></p>
+      <div class="kt-row"><i class="kt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><div><small data-i="iEm">EMAIL RESMI</small><b id="kEmail"></b></div><button class="kt-cp" type="button" data-copy="email" data-i="cp">Salin</button></div>
+      <div class="kt-row"><i class="kt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></i><div><small data-i="iTg">TELEGRAM RESMI</small><b id="kTg"></b></div><button class="kt-cp" type="button" data-copy="tg" data-i="cp">Salin</button></div>
+    </div>
+    <div class="kt-cta">
+      <i class="kt-ic lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></i>
+      <h3 data-i="cT">Kirim Email Langsung</h3>
+      <p data-i="cP"></p>
+      <a class="btn pill primary lg kt-go" id="kMail" href="#"><span data-i="cB">Tulis Email Sekarang</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="kt-alt" id="kTgBtn" href="#" target="_blank" rel="noopener"><span data-i="cB2">Atau chat via Telegram</span> →</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="kt-sec"><div class="wrap">
+  <div class="kt-hd rv"><h2 data-i="tT">Pilih topik bantuan</h2><p data-i="tP"></p></div>
+  <div class="kt-topics">
+    <button class="kt-tp rv" type="button" data-topic="vvip"><i class="kt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5z"/></svg></i><b data-i="t1T">Keanggotaan VIP</b><span data-i="t1P"></span><em data-i="ask">Tanyakan ›</em></button>
+    <button class="kt-tp rv" type="button" data-topic="ib"><i class="kt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></i><b data-i="t2T">FOR-X Partnership</b><span data-i="t2P"></span><em data-i="ask">Tanyakan ›</em></button>
+    <button class="kt-tp rv" type="button" data-topic="akun"><i class="kt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></i><b data-i="t3T">Kendala Akun</b><span data-i="t3P"></span><em data-i="ask">Tanyakan ›</em></button>
+  </div>
+</div></section>
+
+<section class="kt-sec" id="pesan"><div class="wrap kt-two">
+  <div class="kt-box rv">
+    <h2 data-i="fT">Kirim Pesan</h2><p class="kt-mut" data-i="fP"></p>
+    <form id="kForm" novalidate>
+      <div class="kf"><label for="kn" data-i="fN">Nama</label><input id="kn" autocomplete="name" maxlength="60"></div>
+      <div class="kf"><label for="ke" data-i="fE">Email</label><input id="ke" type="email" autocomplete="email" maxlength="254"></div>
+      <div class="kf"><label for="kt" data-i="fTp">Topik</label><select id="kt"><option value="umum" data-i="o1">Pertanyaan umum</option><option value="vvip" data-i="o2">Keanggotaan VVIP</option><option value="ib" data-i="o3">Partnership IB</option><option value="akun" data-i="o4">Kendala akun</option><option value="lainnya" data-i="o5">Lainnya</option></select></div>
+      <div class="kf"><label for="kx" data-i="fM">Pesan</label><textarea id="kx" rows="5" maxlength="2000"></textarea><small class="kt-cnt" id="kCnt">0/2000</small></div>
+      <input id="kw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="btn pill primary lg kt-send" id="kSend" type="submit" data-i="fB">Kirim Pesan</button>
+      <div class="kt-st" id="kSt" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <div class="kt-box rv">
+    <h2 data-i="qT">Pertanyaan Umum</h2><p class="kt-mut" data-i="qP"></p>
+    <div id="faq"></div>
+  </div>
+</div></section>
+<p class="kt-risk wrap" data-i="risk"></p>
+</main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="index.html#home" aria-label="FOR-X"><img class="logo-img" src="assets/logo.png" alt="FOR-X" width="1200" height="539"></a>
+      <p class="fsub">Pusat Komunitas &amp; Edukasi Trading Modern</p>
+      <p>FOR-X adalah wadah komunitas untuk trader yang ingin mengasah analisa, memperkuat manajemen risiko, dan belajar secara bertahap.</p></div>
+    <div><h4>Navigasi</h4><a href="index.html#home">Beranda</a><a href="tentang.html">Tentang Kami</a><a href="tools.html">Tools</a><a href="artikel.html">Artikel &amp; Edukasi</a><a href="glosarium.html">Glosarium</a></div>
+    <div><h4>Kategori Tools</h4><a href="tools.html">Expert Advisor (EA)</a><a href="tools.html">Indikator Khusus</a><a href="tools.html#kalkulator">Kalkulator Lot</a><a href="tools.html#session-clock">Session Clock</a></div>
+    <div><h4>Komunitas</h4><a href="https://t.me/forxtraderindo" target="_blank" rel="noopener">Telegram</a><a href="https://discord.gg/ZasqAdgcRM" target="_blank" rel="noopener">Discord</a></div>
+    <div><h4>Ikuti Kami</h4><div class="soc"><a href="mailto:forx.support@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></a><a href="https://www.youtube.com/@Agung_Priyambada" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></a><a href="https://www.instagram.com/agung_priyambada/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7"/></svg></a><a href="https://www.tiktok.com/@agungpriyambada" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M15 3c.3 2.4 2 4.1 4.5 4.3"/></svg></a></div></div>
+  </div>
+  <div class="fbot"><span>© 2027 FOR-X</span><span><a href="syarat.html">Syarat &amp; Ketentuan</a><a href="privasi.html">Kebijakan Privasi</a></span></div>
+  <p class="risk"><b>Disclaimer Risiko:</b> Seluruh konten, diskusi, dan analisis di komunitas FOR-X hanya bersifat edukasi dan informasi, bukan saran keuangan (<i>not financial advice</i>). Trading berisiko tinggi dan dapat menyebabkan kerugian modal; tidak ada jaminan profit. Pengelola FOR-X tidak bertanggung jawab atas kerugian trading yang dialami anggota.</p>
+</div></footer>
+<script src="js/auth.js"></script>
+<script src="js/kontak.js"></script>
+</body>
+</html>

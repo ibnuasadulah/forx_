@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TradingView | FOR-X</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){}</script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--bg:#0b0f0d;--surf:#111715;--line:rgba(255,255,255,.1);--ink:#eef3f0;--mut:#93a39b;--brand:#10f824}
+[data-theme="light"]{--bg:#fff;--surf:#f6f8f7;--line:rgba(0,0,0,.1);--ink:#101614;--mut:#5b6a63;--brand:#008c24}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 "DM Sans",system-ui,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:center;gap:12px;height:52px;flex:none;padding:0 12px;padding-top:env(safe-area-inset-top,0px);background:var(--surf);border-bottom:1px solid var(--line)}
+.bar .grow{flex:1}
+.back{display:inline-flex;align-items:center;gap:4px;padding:6px 12px 6px 6px;border-radius:8px;color:var(--mut);font-weight:600;font-size:13px}
+.back:hover{color:var(--ink)}
+.back svg,.ext svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo{font-weight:800;color:var(--brand)}.logo img{display:block;height:26px}
+.ttl{color:var(--mut);padding-left:12px;border-left:1px solid var(--line)}
+.ext,.th{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.ext:hover,.th:hover{border-color:var(--brand);color:var(--brand)}
+.th{padding:0 10px}.th svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;min-height:0;position:relative}
+#tv,#tv .tradingview-widget-container{position:absolute;inset:0;height:100%;width:100%}
+.note[hidden]{display:none}
+.note{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);pointer-events:none}
+.sbtn,.ibtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.sbtn:hover,.ibtn:hover,.sbtn[aria-expanded=true],.ibtn[aria-expanded=true]{border-color:var(--brand);color:var(--brand)}
+.ibtn b{background:var(--brand);color:#04140a;border-radius:9px;padding:0 6px;font-size:11px;line-height:16px}
+.tfs{display:flex;gap:2px}.tfs button{height:30px;min-width:34px;padding:0 8px;border:0;border-radius:6px;background:none;color:var(--mut);font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.tfs button:hover{color:var(--ink);background:var(--bg)}.tfs button.on{color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,transparent)}
+.pop{position:absolute;z-index:20;top:54px;width:min(340px,calc(100vw - 16px));max-height:min(72vh,560px);display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden}
+.pop[hidden]{display:none}
+.pop input[type=search]{margin:10px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.pop .ls{overflow:auto;padding:0 6px 8px}
+.pop h4{margin:10px 8px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.pop .it{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pop .it:hover{background:var(--bg)}.pop .it.on{color:var(--brand)}
+.pop .it small{margin-left:auto;color:var(--mut)}
+.pop .ck{width:16px;height:16px;border:1.5px solid var(--mut);border-radius:4px;flex:none;display:grid;place-items:center}
+.pop .it.on .ck{background:var(--brand);border-color:var(--brand)}.pop .it.on .ck::after{content:"";width:8px;height:4px;border-left:2px solid #04140a;border-bottom:2px solid #04140a;transform:rotate(-45deg) translate(1px,-1px)}
+.pop .ft{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.pop .ft button{flex:1;height:34px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.pop .ft .pri{background:var(--brand);border-color:var(--brand);color:#04140a}
+
+#tvf{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hint{position:absolute;left:12px;bottom:12px;z-index:5;max-width:420px;padding:8px 12px;border-radius:8px;background:var(--surf);border:1px solid var(--line);color:var(--mut);font-size:12px}
+@media(max-width:900px){.tfs{display:none}}
+@media(max-width:700px){.ttl,.ext span{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="terminal.html" aria-label="Kembali ke Terminal"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Terminal</span></a>
+  <a class="logo" href="index.html" aria-label="FOR-X"><img src="assets/logo.png" alt="FOR-X" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'FOR-X'}))"></a>
+  <button class="sbtn" id="sB" type="button" aria-haspopup="true" aria-expanded="false" title="Cari & ganti simbol"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span id="sT">Simbol</span></button>
+  <div class="tfs" id="tfs"></div>
+  <button class="ibtn" id="iB" type="button" aria-haspopup="true" aria-expanded="false" title="Tambah indikator"><em style="font-style:italic">ƒx</em> Indikator <b id="iN" hidden>0</b></button>
+  <span class="grow"></span>
+  <a class="ext" id="ext" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener" title="Buka di situs TradingView.com (login akun TradingView untuk simpan layout, alert, dan lainnya)"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Buka di tradingview.com</span></a>
+  <button class="th" id="themeBtn" type="button" aria-label="Ganti tema"></button>
+</header>
+<main>
+ <div class="pop" id="pS" hidden><input id="qS" type="search" placeholder="Cari simbol, mis. XAU, EURUSD, BTC" autocomplete="off" aria-label="Cari simbol"><div class="ls" id="lS"></div></div>
+ <div class="pop" id="pI" hidden><input id="qI" type="search" placeholder="Cari indikator" autocomplete="off" aria-label="Cari indikator"><div class="ls" id="lI"></div><div class="ft"><button type="button" id="iC">Hapus semua</button><button type="button" class="pri" id="iA">Terapkan</button></div></div>
+ <iframe id="tvf" title="Chart TradingView" allow="fullscreen"></iframe>
+ <div class="note" id="note">Memuat TradingView…</div>
+ <div class="hint" id="hint" hidden>Menerapkan indikator memuat ulang chart. Indikator & gambar lain dari toolbar TradingView di dalam chart tidak ikut tersimpan.</div>
+</main>
+<script src="js/tv-symbols.js"></script>
+<script>
+(function(){
+ var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}},set=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+ var S=null;try{S=JSON.parse(get('session'))}catch(e){}
+ if(!S||!S.name){location.replace('masuk.html?next='+encodeURIComponent('tv.html'+location.search));return}
+ var q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i)};
+ var sym=(q.get('symbol')||'').toUpperCase();if(!/^[A-Z0-9_.!\-]+(:[A-Z0-9_.!\-]+)?$/.test(sym))sym='OANDA:XAUUSD';
+ var iv=q.get('interval')||'60';if(!/^(\d{1,4}|[DWM])$/.test(iv))iv='60';
+ var IND=[['Moving Average (SMA)','MASimple@tv-basicstudies'],['Moving Average Exponential (EMA)','MAExp@tv-basicstudies'],['Bollinger Bands','BB@tv-basicstudies'],['RSI','RSI@tv-basicstudies'],['MACD','MACD@tv-basicstudies'],['Stochastic','Stochastic@tv-basicstudies'],['Stochastic RSI','StochasticRSI@tv-basicstudies'],['Ichimoku Cloud','IchimokuCloud@tv-basicstudies'],['Parabolic SAR','PSAR@tv-basicstudies'],['ATR','ATR@tv-basicstudies'],['ADX','ADX@tv-basicstudies'],['CCI','CCI@tv-basicstudies'],['Williams %R','WilliamsR@tv-basicstudies'],['Momentum','Momentum@tv-basicstudies'],['Rate of Change','ROC@tv-basicstudies'],['Awesome Oscillator','AwesomeOscillator@tv-basicstudies'],['Aroon','Aroon@tv-basicstudies'],['Money Flow Index','MFI@tv-basicstudies'],['On Balance Volume','OBV@tv-basicstudies'],['VWAP','VWAP@tv-basicstudies'],['Volume','Volume@tv-basicstudies'],['Keltner Channels','KeltnerChannels@tv-basicstudies'],['Donchian Channels','DonchianChannels@tv-basicstudies'],['Pivot Points Standard','PivotPointsStandard@tv-basicstudies']];
+ var TF=[['1','1m'],['5','5m'],['15','15m'],['30','30m'],['60','1j'],['240','4j'],['D','1H'],['W','1M']];
+ var studies=[];try{studies=JSON.parse(get('tv:studies')||'[]').filter(function(x){return IND.some(function(i){return i[1]===x})})}catch(e){}
+ var root=document.documentElement,btn=$('themeBtn');
+ var SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+ function theme(){return root.dataset.theme==='light'?'light':'dark'}
+ function name(){var m=window.TV_SYMS.filter(function(x){return x[2]===sym})[0];return m?m[1]:sym.split(':').pop()}
+ /* TradingView widgets only stream forex & crypto live; futures (NYMEX) are delayed. Show the live OANDA metal CFD instead for these two. */
+ var RT={'NYMEX:PL1!':'OANDA:XPTUSD','NYMEX:PA1!':'OANDA:XPDUSD'};
+ function draw(){
+  var shown=RT[sym]||sym;
+  var dark=theme()==='dark',p=new URLSearchParams({frameElementId:'tv_chart',symbol:shown,interval:iv,
+   hidesidetoolbar:'0',hide_side_toolbar:'0',hidetoptoolbar:'0',symboledit:'1',saveimage:'1',withdateranges:'1',hidelegend:'0',hideideas:'1',
+   toolbarbg:dark?'111715':'f6f8f7',theme:dark?'dark':'light',style:'1',timezone:'Asia/Jakarta',locale:'id',
+   studies:JSON.stringify(studies),studies_overrides:'{}',overrides:'{}',enabled_features:'["left_toolbar","drawing_tools"]',disabled_features:'[]',utm_source:location.hostname,utm_medium:'widget',utm_campaign:'chart'});
+  $('tvf').src='https://s.tradingview.com/widgetembed/?'+p.toString();
+  $('sT').textContent=name();
+  $('ext').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(shown)+'&interval='+encodeURIComponent(iv);
+  var n=$('iN');n.hidden=!studies.length;n.textContent=studies.length;
+  [].forEach.call($('tfs').children,function(b){b.classList.toggle('on',b.dataset.v===iv)});
+  var u=new URL(location.href);u.searchParams.set('symbol',sym);u.searchParams.set('interval',iv);history.replaceState(null,'',u);
+  $('note').hidden=false;
+ }
+ /* timeframe */
+ TF.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t[1];b.dataset.v=t[0];b.onclick=function(){iv=t[0];draw()};$('tfs').appendChild(b)});
+ /* popover */
+ function closeAll(){['pS','pI'].forEach(function(i){$(i).hidden=true});$('sB').setAttribute('aria-expanded','false');$('iB').setAttribute('aria-expanded','false');$('hint').hidden=true}
+ function openP(id,bt){var was=!$(id).hidden;closeAll();if(was)return;var pp=$(id);pp.hidden=false;pp.style.left=Math.max(8,Math.min(bt.getBoundingClientRect().left,innerWidth-pp.offsetWidth-8))+'px';bt.setAttribute('aria-expanded','true');var i=$(id).querySelector('input');if(i){i.value='';i.focus()}return true}
+ /* simbol */
+ function listS(){var f=$('qS').value.trim().toLowerCase().replace(/[\/\s]/g,''),h='';
+  Object.keys(TV_CATS).forEach(function(c){var r=TV_SYMS.filter(function(x){return x[0]===c&&(!f||(x[1]+x[2]+(x[3]||'')).toLowerCase().replace(/[\/\s]/g,'').indexOf(f)>-1)});
+   if(!r.length)return;h+='<h4>'+TV_CATS[c]+'</h4>';
+   r.forEach(function(x){h+='<button type="button" class="it'+(x[2]===sym?' on':'')+'" data-s="'+x[2]+'"><b>'+x[1]+'</b><small>'+(x[3]||x[2].split(':')[0])+'</small></button>'})});
+  /* simbol bebas: ketik kode TradingView penuh, mis. NASDAQ:AAPL */
+  var raw=$('qS').value.trim().toUpperCase();
+  if(/^[A-Z0-9_.!\-]+:[A-Z0-9_.!\-]+$/.test(raw))h='<h4>Kode TradingView</h4><button type="button" class="it" data-s="'+raw+'"><b>'+raw+'</b><small>Buka</small></button>'+h;
+  $('lS').innerHTML=h||'<h4>Tidak ada hasil. Untuk simbol lain ketik kode lengkap, mis. NASDAQ:AAPL</h4>'}
+ $('sB').onclick=function(){if(openP('pS',$('sB')))listS()};
+ $('qS').oninput=listS;
+ $('lS').onclick=function(e){var b=e.target.closest('.it');if(!b)return;sym=b.dataset.s;closeAll();draw()};
+ /* indikator */
+ var pick=[];
+ function listI(){var f=$('qI').value.trim().toLowerCase();
+  $('lI').innerHTML=IND.filter(function(i){return !f||i[0].toLowerCase().indexOf(f)>-1}).map(function(i){return '<button type="button" class="it'+(pick.indexOf(i[1])>-1?' on':'')+'" data-i="'+i[1]+'"><span class="ck"></span>'+i[0]+'</button>'}).join('')}
+ $('iB').onclick=function(){pick=studies.slice();if(openP('pI',$('iB'))){listI();$('hint').hidden=false}};
+ $('qI').oninput=listI;
+ $('lI').onclick=function(e){var b=e.target.closest('.it');if(!b)return;var v=b.dataset.i,k=pick.indexOf(v);if(k>-1)pick.splice(k,1);else pick.push(v);b.classList.toggle('on')};
+ $('iC').onclick=function(){pick=[];listI()};
+ $('iA').onclick=function(){studies=pick.slice();set('tv:studies',JSON.stringify(studies));closeAll();draw()};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+ document.addEventListener('click',function(e){if(!e.target.closest('.pop,.sbtn,.ibtn'))closeAll()});
+ function setTheme(t){root.dataset.theme=t;set('theme',t);btn.innerHTML=t==='dark'?SUN:MOON}
+ btn.onclick=function(){setTheme(theme()==='dark'?'light':'dark');draw()};
+ $('tvf').onload=function(){$('note').hidden=true};
+ setTheme(theme());
+ /* indikator terpasang (di sisi kanan) tampil pada tombol; simbol dari terminal bisa memakai awalan broker (FOREXCOM:XAUUSD) */
+ draw();
+})();
+</script>
+</body>
+</html>
